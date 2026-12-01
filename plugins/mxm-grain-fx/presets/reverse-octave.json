@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Reverse octave",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.075,
+      "text": "± 300 ms"
+    },
+    "feedback": {
+      "v": 0.45,
+      "text": "45 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.4,
+      "text": "40 %"
+    },
+    "onsettiming": {
+      "v": 0.65,
+      "text": "Handed over 30 %"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.29260245,
+      "text": "20 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.2,
+      "text": "800 ms"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 1.0,
+      "text": "100 %"
+    },
+    "shape": {
+      "v": 1.0,
+      "text": "Smooth"
+    },
+    "size": {
+      "v": 0.76783645,
+      "text": "250 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.75,
+      "text": "12 st"
+    },
+    "width": {
+      "v": 1.0,
+      "text": "100 %"
+    }
+  },
+  "state": null
+}

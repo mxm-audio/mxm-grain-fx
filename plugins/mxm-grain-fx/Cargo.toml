@@ -32,3 +32,6 @@ mxm-plugin-test.workspace = true
 # the bundle.
 egui_kittest = { version = "=0.36.1", features = ["wgpu"] }
 image = { version = "=0.25.9", default-features = false, features = ["png"] }
+# The factory bank's renders (`examples/grain_fx_preset_renders.rs`) write through the collection's
+# encoder. Test-only: nothing here reaches the bundle.
+mxm-audio-file.workspace = true

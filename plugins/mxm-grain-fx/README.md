@@ -37,8 +37,8 @@ Delay variation and Stereo width do not start at zero.
 
 ## Status
 
-**Pre-gate.** The DSP and the shell are built and green; the owner's listening gate has not yet
-passed, so there are no factory presets and the parameter set is provisional. See
+**Pre-gate.** The DSP and the shell are built and green, with fifty factory presets; the owner's
+listening gate has not yet passed, so the parameter set is provisional. See
 [`AGENTS.md`](AGENTS.md).
 
 ## Building

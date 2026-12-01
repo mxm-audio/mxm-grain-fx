@@ -148,6 +148,7 @@ shape. Renaming did not reorder it — the same quantities are ranked in the sam
 
 ## 10. What this brief does not settle
 
-The parameter ranges, the init patch's values, and the factory bank. All three wait for the gate, and
-the plan says so. **The display no longer waits** — see §8 for why revision 2 took it early, and what
+The parameter ranges and the init patch's values. Both wait for the gate, and the plan says so. **The
+factory bank no longer waits**: the owner asked for fifty (2026-12-01), built from the parameter set
+as it stands (the plugin's `AGENTS.md`, *The factory bank*). **The display no longer waits** — see §8 for why revision 2 took it early, and what
 part of it is still deferred.

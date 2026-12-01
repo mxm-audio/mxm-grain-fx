@@ -135,19 +135,46 @@ least `timeline_min_width()` and `envelope_min_width()` wide, each filling what 
 (`mxm_plugin_test::tree_checks`) at Init, every control at its bottom, and every control at its top
 with the onset log full.
 
-## Two things are deliberately absent until the gate
+## The factory bank
 
-- **No factory presets.** The `Instrument` impl ships and Init works — it is generated from the
-  parameter defaults, so the browser, Save As and favourites are live. A bank is a set of parameter
-  values, and the gate can still change *which parameters exist*; authoring one now would preserve
-  values against laws that are still provisional.
-- **One control-map role.** The file uses the current collection `instruments` array schema; the
-  retired single `clap_id`/`roles` object can parse as an empty no-op and is not compatibility.
-  Mix fills the existing `fx.delay` — the same quantity, following `mxm-folded-spring`'s and
-  `mxm-bucket-delay`'s precedent. The seven performed roles this product wants are **not** authored:
-  roles are permanent, the plan holds page 13 by a ranked *policy* rather than an inventory, and the
-  ranking is fixed at the gate. Page 13 enters `docs/MXM_CONTROL_MAP.md` (in mxm-kit) in the same
-  pass.
+**Fifty, by the owner's ruling of 2026-12-01** ("It should have 50. Widely varied showing off as many
+parameters as possible"), in eight families in browser order: clouds and washes, pitch and shimmer,
+thickening and detune, in time (both syncs), reversed, glitch and grit, buzz (grains shorter than a
+period on a clock fast enough to be a pitch), and scatter delays. The parameter set is still
+provisional; a rename moves the bank with it through `build_presets.rs`.
+
+**Freeze stays Off.** Freeze holds the record head, and a preset inserted on an empty buffer holds
+nothing: with Freeze on it would read silence until somebody released it. The control still shows
+itself in *Freeze pad*, a long, wide, smooth cloud made to be held once it has heard something.
+
+**What the renders found, and the rule each left.** Rendered on an arpeggio, a drum loop and a held
+chord, and read on `sheets.py`'s level and spectrogram sheets:
+
+- **A read spread wider than the read delay piles grains at the buffer's ends.** *Endless wash* first
+  read 1.2 s back ± 3 s: the placement guard clamps every draw past either end to the end, so many
+  grains read the same audio and sum coherently under a normalisation that, with Random onsets and a
+  wide spread, assumes they are incoherent. It reached +2.1 dBFS on a −4.7 dBFS chord, +6.8 dB over
+  its dry, and the loop was not the main cause: Feedback from 80 % down to 50 %, and Mix from 60 % to
+  50 % with it, took off under 4 dB of the +10 it reached first. Read 1.5 s back ± 1 s, inside the
+  buffer, it sits under its dry at 60 % feedback. Other patches whose spread
+  passes their delay stayed within about 2.5 dB of the dry, because they read sparsely or decorrelate
+  by pitch; a wide wash should keep its spread inside the buffer.
+- **Overlapping grains at one read position rebuild the input**, the README's plain-delay law, at any
+  length: *Ring buzz* at 4 ms, 440 a second and ± 2 ms was its dry within a few dB. At 2 ms the
+  grains no longer meet, and the clock gates the sound into sidebands.
+- **A synced smear needs its overlap**: half-second grains on a half-note clock sound half the time.
+  *Bar behind* runs them on eighths, two at once.
+- **A loop needs time to build**, so the floor test holds three seconds of note, not one: a second let
+  *Endless wash* through.
+
+## One control-map role until the gate
+
+The file uses the current collection `instruments` array schema; the retired single
+`clap_id`/`roles` object can parse as an empty no-op and is not compatibility. Mix fills the existing
+`fx.delay` — the same quantity, following `mxm-folded-spring`'s and `mxm-bucket-delay`'s precedent.
+The seven performed roles this product wants are **not** authored: roles are permanent, the plan
+holds page 13 by a ranked *policy* rather than an inventory, and the ranking is fixed at the gate.
+Page 13 enters `docs/MXM_CONTROL_MAP.md` (in mxm-kit) in the same pass.
 
 ## Validator quirks this plugin met
 

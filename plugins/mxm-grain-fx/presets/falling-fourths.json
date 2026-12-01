@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Falling fourths",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.025,
+      "text": "± 100 ms"
+    },
+    "feedback": {
+      "v": 0.65,
+      "text": "65 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.45,
+      "text": "45 %"
+    },
+    "onsettiming": {
+      "v": 0.15,
+      "text": "Jittered 30 %"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.31903753,
+      "text": "25 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.125,
+      "text": "500 ms"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 0.5,
+      "text": "Triangle"
+    },
+    "size": {
+      "v": 0.67715937,
+      "text": "180 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.39583334,
+      "text": "-5 st"
+    },
+    "width": {
+      "v": 0.8,
+      "text": "80 %"
+    }
+  },
+  "state": null
+}

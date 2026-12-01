@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Endless wash",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.25,
+      "text": "± 1.00 s"
+    },
+    "feedback": {
+      "v": 0.6,
+      "text": "60 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.5,
+      "text": "50 %"
+    },
+    "onsettiming": {
+      "v": 1.0,
+      "text": "Random"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.5425998,
+      "text": "100 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.375,
+      "text": "1.50 s"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.2,
+      "text": "20 %"
+    },
+    "shape": {
+      "v": 1.0,
+      "text": "Smooth"
+    },
+    "size": {
+      "v": 0.8730108,
+      "text": "350 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 1.0,
+      "text": "100 %"
+    }
+  },
+  "state": null
+}

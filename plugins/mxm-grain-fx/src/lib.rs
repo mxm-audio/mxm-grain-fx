@@ -129,8 +129,25 @@ impl MxmGrainFx {
         self.prepare(sample_rate, input_channels, max_block);
     }
 
-    pub fn process_block_for_test(&mut self, channels: &mut [&mut [f32]]) -> ProcessStatus {
+    /// One block as `process` runs it, with `tempo` the host's, so a synced preset renders on its
+    /// division (`tests/the_factory_bank.rs`, `examples/grain_fx_preset_renders.rs`).
+    pub fn process_block_for_test(
+        &mut self,
+        channels: &mut [&mut [f32]],
+        tempo: Option<f64>,
+    ) -> ProcessStatus {
+        self.resolve_syncs(tempo);
         self.process_block(channels)
+    }
+
+    /// The tempo syncs, once a block, and the tempo in force for the editor's readings. Both are
+    /// drawn once per grain at its onset, so a division needs no smoothing.
+    fn resolve_syncs(&mut self, tempo: Option<f64>) {
+        self.synced = [
+            self.params.synced_rate(tempo),
+            self.params.synced_read_delay(tempo),
+        ];
+        self.telemetry.tempo.publish(tempo);
     }
 
     fn process_block(&mut self, channels: &mut [&mut [f32]]) -> ProcessStatus {
@@ -300,14 +317,7 @@ impl Plugin for MxmGrainFx {
         _aux: &mut AuxiliaryBuffers,
         context: &mut impl ProcessContext<Self>,
     ) -> ProcessStatus {
-        // The tempo syncs, once a block, and the tempo in force for the editor's readings. Both are
-        // drawn once per grain at its onset, so a division needs no smoothing.
-        let tempo = context.transport().tempo;
-        self.synced = [
-            self.params.synced_rate(tempo),
-            self.params.synced_read_delay(tempo),
-        ];
-        self.telemetry.tempo.publish(tempo);
+        self.resolve_syncs(context.transport().tempo);
         self.process_block(buffer.as_slice())
     }
 }

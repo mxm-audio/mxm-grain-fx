@@ -18,7 +18,12 @@ This is an original design from granular technique rather than a copy of a box. 
 
 - `src/lib.rs` — CLAP export, layouts, process/activity contract and DSP adaptation.
 - `src/params.rs` — seventeen parameter ids, their defaults and their value text.
-- `src/preset.rs` — the `Instrument` impl; the factory bank is deliberately empty (below).
+- `src/preset.rs` — the `Instrument` impl and `FACTORY_FILES`, the bank as the repository holds it.
+- `presets/` — the fifty factory presets and `order.txt`, **generated**: `examples/build_presets.rs`
+  is the bank's source, a table in the panel's words; a hand edit to a file is lost on the next run.
+- `examples/grain_fx_preset_renders.rs` — every preset rendered through the plugin on three sounds it
+  synthesises, for the listening page (`../../tools/make_page.py`); `tests/the_factory_bank.rs` —
+  the floor every preset is held to.
 - `src/editor.rs`, `src/editor/` — app bar, paging, bindings, the three cards and the two
   displays in `editor/visuals.rs`.
 - `src/telemetry.rs` — lock-free peak, sounding-grain count and the onset ring the timeline draws.
@@ -41,7 +46,9 @@ because interaction cannot be judged from a rendered file. Once the gate fixes t
 paragraph with the ordinary permanent-ID contract.
 
 A rename must update three hand-written ID lists; `every_parameter_is_bound_exactly_once` makes an
-incomplete change fail in tests.
+incomplete change fail in tests. **It also rewrites the factory bank**: rename the id in
+`examples/build_presets.rs` and regenerate (it panics on an id it does not know), and the fifty files
+follow; `the_factory_bank_is_init_and_fifty` fails on a file naming an id that has gone.
 
 **Two tempo syncs**, each the collection's quarter note beside its knob: `ratesync` on
 `params::RATE_SYNC` and `readdelaysync` on `params::READ_DELAY_SYNC`. `process` resolves both once a
@@ -100,13 +107,27 @@ automation crossing zero repeatedly under a live feedback tail cannot expose hel
   computed**, and each card is as wide as its floor. `every_card_passes_the_tree_checks_in_every_state`
   holds it ([NOTES.md § Cards as layout trees](NOTES.md#cards-as-layout-trees)).
 
-## Two things are deliberately absent until the gate
+## The factory bank
 
-- **No factory presets.** Init works, generated from the parameter defaults; a bank would preserve
-  values against laws that are still provisional.
+- **Fifty, as widely varied as the panel allows** (the owner, 2026-12-01: "It should have 50.
+  Widely varied showing off as many parameters as possible"): every control but Freeze leaves Init
+  in some preset, each tempo sync in several, each onset family in at least one
+  (`every_control_but_freeze_moves_somewhere_in_the_bank`). Init comes first, from the defaults.
+- **`examples/build_presets.rs` is the bank**: each value through its parameter's own parser, every
+  patch naming Delay variation, so Init's wide spread never leaks into a tight patch. Change a patch
+  there, regenerate, render, look and listen ([NOTES.md § The factory bank](NOTES.md#the-factory-bank)).
+- **Freeze is Off in every preset**: on an empty buffer a frozen preset reads silence until released.
+  *Freeze pad* is made to be frozen by hand.
+- **A synced preset stores the knob where it picks its division** (`Patch::rate_on`, `delay_on`);
+  with no host tempo it plays that position's free value, the collection's sync law.
+- **The floor** (`tests/the_factory_bank.rs`): on three seconds of a −2 dBFS note at 120 BPM no
+  preset clips or goes non-finite, and what each changes is within 20 dB of the dry.
+
+## One control-map role until the gate
+
 - **One control-map role**, in the current `instruments` array schema: Mix fills the existing
   `fx.delay`. The seven performed roles this product wants are **not** authored until the gate
-  fixes their ranking ([NOTES.md § Two things](NOTES.md#two-things-are-deliberately-absent-until-the-gate)).
+  fixes their ranking ([NOTES.md § One control-map role](NOTES.md#one-control-map-role-until-the-gate)).
 
 ## Parameter text
 
@@ -141,6 +162,9 @@ cargo clippy -p mxm-grain-fx --all-targets
 MXM_PICTURES=after cargo test -p mxm-grain-fx --lib tree_pictures -- --ignored
 cargo xtask bundle mxm-grain-fx --release
 clap-validator validate "target/bundled/mxm-grain-fx.clap"
+cargo run -p mxm-grain-fx --release --example build_presets   # the table -> presets/
+cargo run -p mxm-grain-fx --release --example grain_fx_preset_renders -- tools/data/presets
+python3 tools/make_page.py tools/data/presets                   # the listening page and sheets
 cargo xtask fetch                                       # mxm-mono-01, the source the chain plays
 cargo test -p mxm-grain-fx-host-tests --test effect_chain
 ```

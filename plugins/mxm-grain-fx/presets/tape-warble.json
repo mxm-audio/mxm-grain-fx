@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Tape warble",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.00375,
+      "text": "± 15 ms"
+    },
+    "feedback": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.6,
+      "text": "60 %"
+    },
+    "onsettiming": {
+      "v": 0.1,
+      "text": "Jittered 20 %"
+    },
+    "pitchvar": {
+      "v": 0.26961374,
+      "text": "± 25 ct"
+    },
+    "rate": {
+      "v": 0.268224,
+      "text": "16 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.02,
+      "text": "80 ms"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 1.0,
+      "text": "Smooth"
+    },
+    "size": {
+      "v": 0.76783645,
+      "text": "250 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 0.2,
+      "text": "20 %"
+    }
+  },
+  "state": null
+}

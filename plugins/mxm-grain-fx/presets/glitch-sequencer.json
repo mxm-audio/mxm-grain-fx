@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Glitch sequencer",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.2,
+      "text": "± 800 ms"
+    },
+    "feedback": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 1.0,
+      "text": "0 to -12.0 dB"
+    },
+    "mix": {
+      "v": 0.6,
+      "text": "60 %"
+    },
+    "onsettiming": {
+      "v": 0.0,
+      "text": "Regular"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.84615386,
+      "text": "322 grains/s"
+    },
+    "ratesync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "readdelay": {
+      "v": 0.28571427,
+      "text": "1.14 s"
+    },
+    "readdelaysync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "reversechance": {
+      "v": 0.4,
+      "text": "40 %"
+    },
+    "shape": {
+      "v": 0.0,
+      "text": "Hard"
+    },
+    "size": {
+      "v": 0.33597854,
+      "text": "30 ms"
+    },
+    "sizevar": {
+      "v": 0.08032128,
+      "text": "± 20 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 1.0,
+      "text": "100 %"
+    }
+  },
+  "state": null
+}

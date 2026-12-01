@@ -1,1 +1,3 @@
 /target
+# The factory bank's renders, listening page and sheets: build output, never committed.
+/tools/data/

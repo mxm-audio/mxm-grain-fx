@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Fifth above",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.01,
+      "text": "± 40 ms"
+    },
+    "feedback": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.4,
+      "text": "40 %"
+    },
+    "onsettiming": {
+      "v": 0.3,
+      "text": "Jittered 60 %"
+    },
+    "pitchvar": {
+      "v": 0.14665817,
+      "text": "± 3 ct"
+    },
+    "rate": {
+      "v": 0.41646793,
+      "text": "50 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.01,
+      "text": "40 ms"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 0.5,
+      "text": "Triangle"
+    },
+    "size": {
+      "v": 0.54010075,
+      "text": "100 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.6458333,
+      "text": "7 st"
+    },
+    "width": {
+      "v": 0.5,
+      "text": "50 %"
+    }
+  },
+  "state": null
+}
