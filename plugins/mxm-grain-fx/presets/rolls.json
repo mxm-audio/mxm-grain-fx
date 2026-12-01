@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Rolls",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.0625,
+      "text": "± 250 ms"
+    },
+    "feedback": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.5,
+      "text": "0 to -6.0 dB"
+    },
+    "mix": {
+      "v": 1.0,
+      "text": "100 %"
+    },
+    "onsettiming": {
+      "v": 0.0,
+      "text": "Regular"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.84615386,
+      "text": "322 grains/s"
+    },
+    "ratesync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "readdelay": {
+      "v": 0.7142858,
+      "text": "2.86 s"
+    },
+    "readdelaysync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 0.0,
+      "text": "Hard"
+    },
+    "size": {
+      "v": 0.44274682,
+      "text": "60 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 0.5,
+      "text": "50 %"
+    }
+  },
+  "state": null
+}

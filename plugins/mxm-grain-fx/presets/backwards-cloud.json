@@ -10,8 +10,8 @@
       "text": "± 1.00 s"
     },
     "feedback": {
-      "v": 0.4,
-      "text": "40 %"
+      "v": 0.35,
+      "text": "35 %"
     },
     "freeze": {
       "v": 0.0,
@@ -22,16 +22,16 @@
       "text": "0 dB"
     },
     "mix": {
-      "v": 0.55,
-      "text": "55 %"
+      "v": 0.85,
+      "text": "85 %"
     },
     "onsettiming": {
       "v": 1.0,
       "text": "Random"
     },
     "pitchvar": {
-      "v": 0.20723532,
-      "text": "± 10 ct"
+      "v": 0.0,
+      "text": "± 0 ct"
     },
     "rate": {
       "v": 0.44654214,
@@ -42,8 +42,8 @@
       "text": "Off"
     },
     "readdelay": {
-      "v": 0.15,
-      "text": "600 ms"
+      "v": 0.3,
+      "text": "1.20 s"
     },
     "readdelaysync": {
       "v": 0.0,
@@ -58,8 +58,8 @@
       "text": "Smooth"
     },
     "size": {
-      "v": 0.70504135,
-      "text": "200 ms"
+      "v": 0.76783645,
+      "text": "250 ms"
     },
     "sizevar": {
       "v": 0.0,

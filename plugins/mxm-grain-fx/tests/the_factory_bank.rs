@@ -76,9 +76,9 @@ fn run(plugin: &mut MxmGrainFx, input: &[f32]) -> (Vec<f32>, Vec<f32>) {
 }
 
 /// A held note at −2 dBFS with twelve harmonics, three seconds of it, so a loop has time to build
-/// (a second let *Endless wash* through at +2 dBFS on a held chord), then silence long enough for
-/// the farthest read (*Far away*, three and a half seconds back) to reach it: **program material,
-/// not a pure tone**, which would sum coherently through overlapping grains as nothing played does.
+/// (one second let a saturating loop through at +2 dBFS on a held chord), then silence long enough
+/// for the farthest read, nearly four seconds back, to reach it: **program material, not a pure
+/// tone**, which would sum coherently through overlapping grains as nothing played does.
 fn held_note() -> Vec<f32> {
     let n = (3.0 * FS) as usize;
     let norm: f32 = (1..=12).map(|h| 1.0 / h as f32).sum();

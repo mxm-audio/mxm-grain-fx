@@ -6,8 +6,8 @@
   "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
   "params": {
     "delayvar": {
-      "v": 0.00375,
-      "text": "± 15 ms"
+      "v": 0.005,
+      "text": "± 20 ms"
     },
     "feedback": {
       "v": 0.0,
@@ -22,28 +22,28 @@
       "text": "0 dB"
     },
     "mix": {
-      "v": 0.6,
-      "text": "60 %"
+      "v": 1.0,
+      "text": "100 %"
     },
     "onsettiming": {
       "v": 0.1,
       "text": "Jittered 20 %"
     },
     "pitchvar": {
-      "v": 0.26961374,
-      "text": "± 25 ct"
+      "v": 0.2841063,
+      "text": "± 30 ct"
     },
     "rate": {
-      "v": 0.268224,
-      "text": "16 grains/s"
+      "v": 0.23953862,
+      "text": "12 grains/s"
     },
     "ratesync": {
       "v": 0.0,
       "text": "Off"
     },
     "readdelay": {
-      "v": 0.02,
-      "text": "80 ms"
+      "v": 0.015,
+      "text": "60 ms"
     },
     "readdelaysync": {
       "v": 0.0,
@@ -58,8 +58,8 @@
       "text": "Smooth"
     },
     "size": {
-      "v": 0.76783645,
-      "text": "250 ms"
+      "v": 0.8231782,
+      "text": "300 ms"
     },
     "sizevar": {
       "v": 0.0,
@@ -70,8 +70,8 @@
       "text": "0 st"
     },
     "width": {
-      "v": 0.2,
-      "text": "20 %"
+      "v": 0.1,
+      "text": "10 %"
     }
   },
   "state": null

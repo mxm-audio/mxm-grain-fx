@@ -2431,6 +2431,7 @@ dependencies = [
  "egui_kittest",
  "image",
  "mxm-audio-file",
+ "mxm-audio-file-decode",
  "mxm-editor",
  "mxm-grain-fx-dsp",
  "mxm-params",

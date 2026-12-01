@@ -1,25 +1,35 @@
-//! The factory bank: fifty presets, as widely varied as the panel allows, written from the table
-//! below (the owner, 2026-12-01: "It should have 50. Widely varied showing off as many parameters
-//! as possible").
+//! The factory bank: fifty presets, each a sound somebody reaches for, written from the table below.
 //!
 //! ```bash
 //! cargo run -p mxm-grain-fx --release --example build_presets
 //! ```
 //!
+//! **Every patch starts from its purpose**: one sentence saying what it does to which kind of sound,
+//! written first and kept beside the values (the owner, 2026-12-01, of a bank built to touch every
+//! control: "I dont think the presets are very inspiring. Not quite sure what your goal was with each
+//! of them. THey were very much samey samey"). The purposes are written to `tools/data/purposes.tsv`
+//! for the listening page, so each sound is judged against what it set out to do. Showing the panel
+//! off is the bank's spread, never a patch's checklist.
+//!
+//! **Most patches are wet**: a granular effect is heard when the grains are, so a sound-design patch
+//! sits at 60–100 % Mix. The dry stays only where the patch is an insert that adds to it — a double,
+//! a harmony, an echo, a space.
+//!
 //! **This file is the source; `presets/*.json` and `presets/order.txt` are its output**, as
-//! mxm-fx-bucket-verb's and mxm-bucket-delay's banks are. Each patch says what it is in the panel's
-//! own words, and each parameter's own parser turns the words into the stored value, so a value that
-//! looks right and is not cannot be typed: a string a parameter refuses is a panic naming the patch,
-//! the id and the text. What a patch does not mention keeps **Init**'s value, but every patch names
-//! the controls that make it what it is, Delay variation always among them: Init's ± 1.20 s would
-//! otherwise smear every patch that means to be tight.
+//! mxm-fx-bucket-verb's and mxm-bucket-delay's banks are. Each value is written in the panel's own
+//! words and turned into the stored value by its parameter's own parser, so a value that looks right
+//! and is not cannot be typed: a string a parameter refuses is a panic naming the patch, the id and
+//! the text. Every patch names Delay variation, so Init's wide spread never leaks into a tight one,
+//! and keeps it inside the buffer (no wider than its Read delay, and short of the buffer's far end):
+//! a spread past either end piles grains up at that end, where they sum louder than the engine
+//! allows for.
 //!
 //! **Freeze is Off in every patch.** It stops the recording, and a preset inserted on an empty
-//! buffer with Freeze on would read silence until it was released; *Freeze pad* is a patch made to
-//! be frozen, by hand, once it has heard something.
+//! buffer with Freeze on would read silence until it was released; *Freeze pad* is made to be frozen
+//! by hand once it has heard something.
 //!
 //! Regenerating overwrites the files: change a patch here, run this, then render the bank
-//! (`grain_fx_preset_renders`) and listen.
+//! (`grain_fx_preset_renders`), check it for near-duplicates (`tools/distinct.py`), look and listen.
 
 use mxm_grain_fx::params::{MxmGrainFxParams, RATE_SYNC, READ_DELAY_SYNC};
 use mxm_grain_fx_dsp::BUFFER_S;
@@ -57,10 +67,12 @@ impl nice_plug::context::gui::GuiContextInner for ApplyingHost {
     fn set_state(&self, _: PluginState) {}
 }
 
-/// One patch: a file name, a display name, and what it changes about Init.
+/// One patch: a file name, a display name, what it is for, and what it changes about Init.
 struct Patch {
     slug: &'static str,
     name: &'static str,
+    /// What it does to which kind of sound, in one sentence: the test every value answers to.
+    purpose: &'static str,
     /// `(parameter id, the value written the way the panel writes it)`.
     set: Vec<(&'static str, String)>,
 }
@@ -110,736 +122,599 @@ fn sync_division(division: &str, ladder: mxm_tempo::Ladder) -> mxm_tempo::Divisi
         })
 }
 
-/// A patch: its file, its name, and what it changes about Init.
-fn patch(slug: &'static str, name: &'static str, own: &[(&'static str, &str)]) -> Patch {
+/// A patch: its file, its name, its purpose, and what it changes about Init.
+fn patch(
+    slug: &'static str,
+    name: &'static str,
+    purpose: &'static str,
+    own: &[(&'static str, &str)],
+) -> Patch {
     Patch {
         slug,
         name,
+        purpose,
         set: own.iter().map(|(id, v)| (*id, (*v).to_owned())).collect(),
     }
 }
 
-/// **Fifty, from a breath of detune to a frozen fog**: clouds and washes, pitch and shimmer,
-/// thickening and detune, the two tempo syncs, reversal, glitch and grit, the sub-period buzz the
-/// shortest grains make, and scatter delays of whole events. Every control but Freeze moves in
-/// some patch, and each of the four onset families, Regular to Random, runs in several.
+/// **Fifty, in nine families**, each family a different thing a granular processor does to a sound:
+/// inserts that double and harmonise it, pitch cascades through the loop, clouds and textures,
+/// drones, patterns on the host's grid, reversals, glitches, spaces and echoes, and transformations.
 fn catalogue() -> Vec<Patch> {
     vec![
-        // ---- Clouds and washes: smooth windows, a stochastic scheduler, a wide read.
+        // ---- Doubles and harmonies: inserts, the dry kept, the grains tight behind it.
         patch(
-            "soft-cloud",
-            "Soft cloud",
+            "wide-double",
+            "Wide double",
+            "A mono vocal or guitar becomes a wide double-track: two takes' worth of tiny timing and pitch drift, spread apart.",
             &[
-                ("size", "120 ms"),
-                ("rate", "40 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "300 ms"),
-                ("delayvar", "± 400 ms"),
+                ("size", "60 ms"),
+                ("rate", "80 grains/s"),
+                ("onsettiming", "Handed over 30 %"),
+                ("readdelay", "25 ms"),
+                ("delayvar", "± 12 ms"),
                 ("pitchvar", "± 6 ct"),
-                ("levelvar", "0 to -3.0 dB"),
                 ("shape", "Smooth"),
-                ("width", "80 %"),
-                ("mix", "45 %"),
+                ("width", "100 %"),
+                ("mix", "50 %"),
             ],
         ),
         patch(
-            "dense-haze",
-            "Dense haze",
+            "choir",
+            "Choir",
+            "One singer becomes a section: a dozen copies, each a few cents and milliseconds apart, filling the stereo field.",
             &[
-                ("size", "250 ms"),
-                ("sizevar", "± 80 ms"),
-                ("rate", "120 grains/s"),
+                ("size", "120 ms"),
+                ("sizevar", "± 40 ms"),
+                ("rate", "45 grains/s"),
                 ("onsettiming", "Random"),
-                ("readdelay", "500 ms"),
-                ("delayvar", "± 1.50 s"),
-                ("pitchvar", "± 15 ct"),
+                ("readdelay", "45 ms"),
+                ("delayvar", "± 40 ms"),
+                ("pitchvar", "± 18 ct"),
+                ("levelvar", "0 to -4.0 dB"),
                 ("shape", "Smooth"),
                 ("width", "100 %"),
-                ("feedback", "35 %"),
+                ("mix", "75 %"),
+            ],
+        ),
+        patch(
+            "octave-below",
+            "Octave below",
+            "Adds the same part an octave down, tight to the source: weight under a voice, a lead or a guitar.",
+            &[
+                ("transpose", "-12 st"),
+                ("size", "90 ms"),
+                ("rate", "60 grains/s"),
+                ("onsettiming", "Jittered 30 %"),
+                ("readdelay", "20 ms"),
+                ("delayvar", "± 5 ms"),
+                ("shape", "Smooth"),
+                ("width", "20 %"),
+                ("mix", "50 %"),
+            ],
+        ),
+        patch(
+            "octave-above",
+            "Octave above",
+            "Adds a bright octave up, tight to the source: a twelve-string ring on guitar, a thin high harmony on a voice.",
+            &[
+                ("transpose", "12 st"),
+                ("size", "70 ms"),
+                ("rate", "70 grains/s"),
+                ("onsettiming", "Jittered 30 %"),
+                ("readdelay", "15 ms"),
+                ("delayvar", "± 5 ms"),
+                ("shape", "Smooth"),
+                ("width", "40 %"),
+                ("mix", "45 %"),
+            ],
+        ),
+        // ---- Cascades: Feedback granulates the transposed grains again, a step further each pass.
+        patch(
+            "shimmer",
+            "Shimmer",
+            "Every pass an octave higher: a held chord blooms into a bright halo that keeps rising after you let go.",
+            &[
+                ("transpose", "12 st"),
+                ("pitchvar", "± 5 ct"),
+                ("size", "220 ms"),
+                ("rate", "25 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "300 ms"),
+                ("delayvar", "± 250 ms"),
+                ("shape", "Smooth"),
+                ("width", "100 %"),
+                ("feedback", "85 %"),
                 ("mix", "60 %"),
             ],
         ),
         patch(
-            "long-smear",
-            "Long smear",
-            &[
-                ("size", "400 ms"),
-                ("rate", "50 grains/s"),
-                ("onsettiming", "Handed over 60 %"),
-                ("readdelay", "1.00 s"),
-                ("delayvar", "± 2.00 s"),
-                ("shape", "Smooth"),
-                ("width", "90 %"),
-                ("feedback", "50 %"),
-                ("mix", "55 %"),
-            ],
-        ),
-        patch(
-            "evaporate",
-            "Evaporate",
-            &[
-                ("size", "80 ms"),
-                ("rate", "90 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "200 ms"),
-                ("delayvar", "± 600 ms"),
-                ("pitchvar", "± 30 ct"),
-                ("levelvar", "0 to -12.0 dB"),
-                ("shape", "85 %"),
-                ("width", "100 %"),
-                ("feedback", "60 %"),
-                ("mix", "50 %"),
-            ],
-        ),
-        patch(
-            "ambient-bed",
-            "Ambient bed",
-            &[
-                ("size", "300 ms"),
-                ("sizevar", "± 100 ms"),
-                ("rate", "80 grains/s"),
-                ("onsettiming", "Handed over 80 %"),
-                ("readdelay", "1.50 s"),
-                ("delayvar", "± 2.50 s"),
-                ("pitchvar", "± 10 ct"),
-                ("reversechance", "30 %"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("feedback", "45 %"),
-                ("mix", "65 %"),
-            ],
-        ),
-        patch(
-            "low-fog",
-            "Low fog",
-            &[
-                ("size", "500 ms"),
-                ("rate", "60 grains/s"),
-                ("onsettiming", "Random"),
-                ("transpose", "-12 st"),
-                ("pitchvar", "± 5 ct"),
-                ("readdelay", "2.00 s"),
-                ("delayvar", "± 1.80 s"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("feedback", "30 %"),
-                ("mix", "50 %"),
-            ],
-        ),
-        patch(
-            "endless-wash",
-            "Endless wash",
-            &[
-                ("size", "350 ms"),
-                ("rate", "100 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "1.50 s"),
-                ("delayvar", "± 1.00 s"),
-                ("reversechance", "20 %"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("feedback", "60 %"),
-                ("mix", "50 %"),
-            ],
-        ),
-        patch(
-            "freeze-pad",
-            "Freeze pad",
-            &[
-                ("size", "450 ms"),
-                ("sizevar", "± 120 ms"),
-                ("rate", "70 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "1.00 s"),
-                ("delayvar", "± 1.00 s"),
-                ("pitchvar", "± 7 ct"),
-                ("levelvar", "0 to -4.0 dB"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("mix", "70 %"),
-            ],
-        ),
-        // ---- Pitch and shimmer: Transpose fixes a grain's pitch for its life, and Feedback
-        //      granulates the transposed grains again, a step further each pass.
-        patch(
-            "octave-halo",
-            "Octave halo",
-            &[
-                ("transpose", "12 st"),
-                ("pitchvar", "± 5 ct"),
-                ("size", "150 ms"),
-                ("rate", "60 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "100 ms"),
-                ("delayvar", "± 200 ms"),
-                ("shape", "Smooth"),
-                ("width", "80 %"),
-                ("feedback", "40 %"),
-                ("mix", "40 %"),
-            ],
-        ),
-        patch(
-            "shimmer-stairs",
-            "Shimmer stairs",
-            &[
-                ("transpose", "12 st"),
-                ("size", "200 ms"),
-                ("rate", "50 grains/s"),
-                ("onsettiming", "Handed over 50 %"),
-                ("readdelay", "400 ms"),
-                ("delayvar", "± 300 ms"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("feedback", "70 %"),
-                ("mix", "45 %"),
-            ],
-        ),
-        patch(
-            "fifth-above",
-            "Fifth above",
+            "fifths-ladder",
+            "Fifths ladder",
+            "Each repeat a fifth higher: a phrase climbs in fifths into a glassy tail.",
             &[
                 ("transpose", "7 st"),
-                ("pitchvar", "± 3 ct"),
-                ("size", "100 ms"),
-                ("rate", "50 grains/s"),
-                ("onsettiming", "Jittered 60 %"),
-                ("readdelay", "40 ms"),
-                ("delayvar", "± 40 ms"),
-                ("shape", "Triangle"),
-                ("width", "50 %"),
-                ("mix", "40 %"),
-            ],
-        ),
-        patch(
-            "sub-octave",
-            "Sub octave",
-            &[
-                ("transpose", "-12 st"),
-                ("size", "120 ms"),
-                ("rate", "40 grains/s"),
-                ("onsettiming", "Jittered 40 %"),
-                ("readdelay", "100 ms"),
-                ("delayvar", "± 30 ms"),
-                ("shape", "Smooth"),
-                ("width", "30 %"),
-                ("mix", "45 %"),
-            ],
-        ),
-        patch(
-            "abyss",
-            "Abyss",
-            &[
-                ("transpose", "-24 st"),
-                ("size", "300 ms"),
+                ("size", "180 ms"),
                 ("rate", "30 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "800 ms"),
-                ("delayvar", "± 500 ms"),
-                ("shape", "Smooth"),
-                ("width", "70 %"),
-                ("feedback", "25 %"),
-                ("mix", "50 %"),
+                ("onsettiming", "Jittered 40 %"),
+                ("readdelay", "400 ms"),
+                ("delayvar", "± 60 ms"),
+                ("shape", "Triangle"),
+                ("width", "80 %"),
+                ("feedback", "75 %"),
+                ("mix", "55 %"),
             ],
         ),
         patch(
             "falling-fourths",
             "Falling fourths",
+            "Each repeat a fourth lower: a phrase walks down a staircase into the dark.",
             &[
                 ("transpose", "-5 st"),
-                ("size", "180 ms"),
-                ("rate", "25 grains/s"),
-                ("onsettiming", "Jittered 30 %"),
-                ("readdelay", "500 ms"),
-                ("delayvar", "± 100 ms"),
+                ("size", "240 ms"),
+                ("rate", "20 grains/s"),
+                ("onsettiming", "Jittered 25 %"),
+                ("readdelay", "450 ms"),
+                ("delayvar", "± 40 ms"),
                 ("shape", "Triangle"),
-                ("width", "80 %"),
-                ("feedback", "65 %"),
-                ("mix", "45 %"),
-            ],
-        ),
-        patch(
-            "pitch-cloud",
-            "Pitch cloud",
-            &[
-                ("pitchvar", "± 12 st"),
-                ("size", "90 ms"),
-                ("rate", "80 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "300 ms"),
-                ("delayvar", "± 500 ms"),
-                ("levelvar", "0 to -6.0 dB"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("mix", "50 %"),
+                ("width", "70 %"),
+                ("feedback", "70 %"),
+                ("mix", "55 %"),
             ],
         ),
         patch(
             "sparkle",
             "Sparkle",
+            "Two octaves up, sparse and scattered: glints of bells over the source.",
             &[
                 ("transpose", "24 st"),
-                ("pitchvar", "± 10 ct"),
-                ("size", "60 ms"),
-                ("rate", "30 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "500 ms"),
-                ("delayvar", "± 1.00 s"),
-                ("levelvar", "0 to -9.0 dB"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("mix", "35 %"),
-            ],
-        ),
-        // ---- Thickening and detune: a short read, a few cents of pitch variation, and a
-        //      scheduler handed far enough over that the grains stop summing as one.
-        patch(
-            "gentle-detune",
-            "Gentle detune",
-            &[
                 ("pitchvar", "± 8 ct"),
-                ("size", "70 ms"),
-                ("rate", "100 grains/s"),
-                ("onsettiming", "Handed over 40 %"),
-                ("readdelay", "15 ms"),
-                ("delayvar", "± 10 ms"),
-                ("shape", "Smooth"),
-                ("width", "80 %"),
-                ("mix", "40 %"),
-            ],
-        ),
-        patch(
-            "ensemble",
-            "Ensemble",
-            &[
-                ("pitchvar", "± 15 ct"),
-                ("levelvar", "0 to -2.0 dB"),
-                ("size", "120 ms"),
-                ("rate", "120 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "25 ms"),
-                ("delayvar", "± 20 ms"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("mix", "50 %"),
-            ],
-        ),
-        patch(
-            "wide-double",
-            "Wide double",
-            &[
-                ("pitchvar", "± 4 ct"),
                 ("size", "50 ms"),
-                ("rate", "80 grains/s"),
-                ("onsettiming", "Handed over 20 %"),
-                ("readdelay", "30 ms"),
-                ("delayvar", "± 8 ms"),
-                ("shape", "75 %"),
-                ("width", "100 %"),
-                ("mix", "45 %"),
-            ],
-        ),
-        patch(
-            "seasick",
-            "Seasick",
-            &[
-                ("pitchvar", "± 50 ct"),
-                ("size", "200 ms"),
-                ("sizevar", "± 60 ms"),
-                ("rate", "40 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "50 ms"),
-                ("delayvar", "± 60 ms"),
-                ("shape", "Smooth"),
-                ("width", "70 %"),
-                ("mix", "50 %"),
-            ],
-        ),
-        patch(
-            "tape-warble",
-            "Tape warble",
-            &[
-                ("pitchvar", "± 25 ct"),
-                ("size", "250 ms"),
-                ("rate", "16 grains/s"),
-                ("onsettiming", "Jittered 20 %"),
-                ("readdelay", "80 ms"),
-                ("delayvar", "± 15 ms"),
-                ("shape", "Smooth"),
-                ("width", "20 %"),
-                ("mix", "60 %"),
-            ],
-        ),
-        patch(
-            "choir-of-one",
-            "Choir of one",
-            &[
-                ("pitchvar", "± 20 ct"),
-                ("size", "160 ms"),
-                ("sizevar", "± 60 ms"),
-                ("levelvar", "0 to -4.0 dB"),
-                ("rate", "150 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "40 ms"),
-                ("delayvar", "± 80 ms"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("mix", "55 %"),
-            ],
-        ),
-        // ---- In time: Grain rate sync and Read delay sync on the host's tempo, Regular onsets
-        //      so the grid is heard.
-        patch(
-            "sixteenth-stutter",
-            "Sixteenth stutter",
-            &[
-                ("size", "60 ms"),
-                ("onsettiming", "Regular"),
-                ("delayvar", "± 0 ms"),
-                ("shape", "25 %"),
-                ("width", "40 %"),
-                ("mix", "50 %"),
-            ],
-        )
-        .rate_on("1/16")
-        .delay_on("1/8"),
-        patch(
-            "eighth-chop",
-            "Eighth chop",
-            &[
-                ("size", "120 ms"),
-                ("onsettiming", "Regular"),
-                ("delayvar", "± 250 ms"),
-                ("reversechance", "25 %"),
-                ("shape", "25 %"),
-                ("width", "70 %"),
-                ("mix", "55 %"),
-            ],
-        )
-        .rate_on("1/8")
-        .delay_on("1/4"),
-        patch(
-            "triplet-scatter",
-            "Triplet scatter",
-            &[
-                ("size", "100 ms"),
-                ("onsettiming", "Jittered 20 %"),
-                ("delayvar", "± 500 ms"),
-                ("levelvar", "0 to -6.0 dB"),
-                ("shape", "Triangle"),
-                ("width", "100 %"),
-                ("mix", "50 %"),
-            ],
-        )
-        .rate_on("1/8T")
-        .delay_on("1/4."),
-        patch(
-            "dotted-echoes",
-            "Dotted echoes",
-            &[
-                ("size", "200 ms"),
-                ("onsettiming", "Regular"),
-                ("delayvar", "± 0 ms"),
-                ("shape", "Smooth"),
-                ("width", "80 %"),
-                ("feedback", "50 %"),
-                ("mix", "40 %"),
-            ],
-        )
-        .rate_on("1/8.")
-        .delay_on("1/8."),
-        patch(
-            "quarter-repeats",
-            "Quarter repeats",
-            &[
-                ("size", "300 ms"),
-                ("onsettiming", "Regular"),
-                ("delayvar", "± 5 ms"),
-                ("shape", "Triangle"),
-                ("width", "60 %"),
-                ("feedback", "40 %"),
-                ("mix", "40 %"),
-            ],
-        )
-        .rate_on("1/4")
-        .delay_on("1/2"),
-        patch(
-            "glitch-sequencer",
-            "Glitch sequencer",
-            &[
-                ("size", "30 ms"),
-                ("sizevar", "± 20 ms"),
-                ("onsettiming", "Regular"),
-                ("delayvar", "± 800 ms"),
-                ("reversechance", "40 %"),
-                ("levelvar", "0 to -12.0 dB"),
-                ("shape", "Hard"),
-                ("width", "100 %"),
-                ("mix", "60 %"),
-            ],
-        )
-        .rate_on("1/32")
-        .delay_on("1/16"),
-        patch(
-            "pitch-steps",
-            "Pitch steps",
-            &[
-                ("size", "110 ms"),
-                ("onsettiming", "Regular"),
-                ("pitchvar", "± 7.0 st"),
-                ("delayvar", "± 100 ms"),
-                ("shape", "Triangle"),
-                ("width", "80 %"),
-                ("mix", "50 %"),
-            ],
-        )
-        .rate_on("1/16")
-        .delay_on("1/8"),
-        patch(
-            "bar-behind",
-            "Bar behind",
-            &[
-                ("size", "500 ms"),
-                ("onsettiming", "Regular"),
-                ("delayvar", "± 50 ms"),
-                ("reversechance", "50 %"),
-                ("shape", "Smooth"),
-                ("width", "50 %"),
-                ("feedback", "30 %"),
-                ("mix", "45 %"),
-            ],
-        )
-        .rate_on("1/8")
-        .delay_on("1/1"),
-        // ---- Reversed: Reverse chance is the probability a grain reads backwards.
-        patch(
-            "reverse-swell",
-            "Reverse swell",
-            &[
-                ("reversechance", "100 %"),
-                ("size", "400 ms"),
-                ("rate", "10 grains/s"),
-                ("onsettiming", "Jittered 40 %"),
-                ("readdelay", "500 ms"),
-                ("delayvar", "± 100 ms"),
-                ("shape", "Smooth"),
-                ("width", "60 %"),
-                ("mix", "50 %"),
-            ],
-        ),
-        patch(
-            "backwards-cloud",
-            "Backwards cloud",
-            &[
-                ("reversechance", "100 %"),
-                ("size", "200 ms"),
-                ("rate", "60 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "600 ms"),
-                ("delayvar", "± 1.00 s"),
-                ("pitchvar", "± 10 ct"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("feedback", "40 %"),
-                ("mix", "55 %"),
-            ],
-        ),
-        patch(
-            "either-way",
-            "Either way",
-            &[
-                ("reversechance", "50 %"),
-                ("size", "150 ms"),
-                ("rate", "30 grains/s"),
-                ("onsettiming", "Jittered 70 %"),
-                ("readdelay", "300 ms"),
-                ("delayvar", "± 200 ms"),
-                ("levelvar", "0 to -3.0 dB"),
-                ("shape", "70 %"),
-                ("width", "90 %"),
-                ("mix", "50 %"),
-            ],
-        ),
-        patch(
-            "reverse-octave",
-            "Reverse octave",
-            &[
-                ("reversechance", "100 %"),
-                ("transpose", "12 st"),
-                ("size", "250 ms"),
-                ("rate", "20 grains/s"),
-                ("onsettiming", "Handed over 30 %"),
-                ("readdelay", "800 ms"),
-                ("delayvar", "± 300 ms"),
-                ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("feedback", "45 %"),
-                ("mix", "40 %"),
-            ],
-        ),
-        patch(
-            "reverse-tape",
-            "Reverse tape",
-            &[
-                ("reversechance", "100 %"),
-                ("size", "450 ms"),
-                ("onsettiming", "Regular"),
-                ("delayvar", "± 0 ms"),
-                ("shape", "Triangle"),
-                ("width", "30 %"),
-                ("feedback", "35 %"),
-                ("mix", "45 %"),
-            ],
-        )
-        .rate_on("1/4")
-        .delay_on("1/4"),
-        // ---- Glitch and grit: hard windows, short grains, every variation open.
-        patch(
-            "dust",
-            "Dust",
-            &[
-                ("size", "3 ms"),
-                ("rate", "300 grains/s"),
-                ("onsettiming", "Random"),
-                ("readdelay", "500 ms"),
-                ("delayvar", "± 1.00 s"),
-                ("levelvar", "0 to -12.0 dB"),
-                ("shape", "Hard"),
-                ("width", "100 %"),
-                ("mix", "40 %"),
-            ],
-        ),
-        patch(
-            "broken-radio",
-            "Broken radio",
-            &[
-                ("size", "12 ms"),
-                ("sizevar", "± 10 ms"),
-                ("rate", "60 grains/s"),
-                ("onsettiming", "Handed over 70 %"),
-                ("readdelay", "100 ms"),
-                ("delayvar", "± 400 ms"),
-                ("pitchvar", "± 3.0 st"),
-                ("reversechance", "30 %"),
-                ("shape", "Hard"),
-                ("width", "50 %"),
-                ("feedback", "20 %"),
-                ("mix", "45 %"),
-            ],
-        ),
-        patch(
-            "shards",
-            "Shards",
-            &[
-                ("transpose", "7 st"),
-                ("pitchvar", "± 12 st"),
-                ("size", "25 ms"),
                 ("rate", "25 grains/s"),
                 ("onsettiming", "Random"),
-                ("readdelay", "1.00 s"),
-                ("delayvar", "± 2.00 s"),
-                ("reversechance", "50 %"),
+                ("readdelay", "400 ms"),
+                ("delayvar", "± 350 ms"),
                 ("levelvar", "0 to -9.0 dB"),
-                ("shape", "Hard"),
+                ("shape", "Smooth"),
                 ("width", "100 %"),
-                ("mix", "50 %"),
+                ("feedback", "30 %"),
+                ("mix", "55 %"),
             ],
         ),
         patch(
-            "stutter-loop",
-            "Stutter loop",
+            "abyss",
+            "Abyss",
+            "Two octaves down, smeared and recycled: any sound becomes a slow sub-bass rumble.",
+            &[
+                ("transpose", "-24 st"),
+                ("size", "450 ms"),
+                ("rate", "15 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "1.00 s"),
+                ("delayvar", "± 800 ms"),
+                ("shape", "Smooth"),
+                ("width", "60 %"),
+                ("feedback", "40 %"),
+                ("mix", "80 %"),
+            ],
+        ),
+        // ---- Clouds and textures: the source dissolved into its own fragments, wet.
+        patch(
+            "cloud",
+            "Cloud",
+            "The classic granular cloud: the sound dissolves into a soft, shimmering swarm of its own fragments.",
             &[
                 ("size", "120 ms"),
-                ("rate", "8.0 grains/s"),
-                ("onsettiming", "Regular"),
-                ("readdelay", "125 ms"),
-                ("delayvar", "± 0 ms"),
-                ("shape", "10 %"),
-                ("width", "20 %"),
-                ("feedback", "75 %"),
-                ("mix", "50 %"),
+                ("rate", "40 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "600 ms"),
+                ("delayvar", "± 500 ms"),
+                ("pitchvar", "± 10 ct"),
+                ("shape", "Smooth"),
+                ("width", "100 %"),
+                ("mix", "85 %"),
             ],
         ),
         patch(
-            "grit",
-            "Grit",
+            "blur",
+            "Blur",
+            "Takes the edges off everything: attacks melt into one continuous wash and only the harmony is left.",
             &[
-                ("size", "6 ms"),
-                ("sizevar", "± 3 ms"),
-                ("rate", "400 grains/s"),
-                ("onsettiming", "Jittered 90 %"),
-                ("readdelay", "20 ms"),
-                ("delayvar", "± 20 ms"),
-                ("pitchvar", "± 1.0 st"),
-                ("levelvar", "0 to -6.0 dB"),
-                ("shape", "20 %"),
-                ("width", "60 %"),
-                ("mix", "45 %"),
+                ("size", "350 ms"),
+                ("sizevar", "± 100 ms"),
+                ("rate", "25 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "600 ms"),
+                ("delayvar", "± 550 ms"),
+                ("shape", "Smooth"),
+                ("width", "80 %"),
+                ("mix", "100 %"),
             ],
         ),
         patch(
             "swarm",
             "Swarm",
+            "A buzzing swarm of short grains at scattered pitches: insects made of your sound.",
             &[
-                ("size", "30 ms"),
-                ("sizevar", "± 20 ms"),
-                ("rate", "450 grains/s"),
+                ("size", "25 ms"),
+                ("sizevar", "± 15 ms"),
+                ("rate", "250 grains/s"),
                 ("onsettiming", "Random"),
                 ("readdelay", "1.00 s"),
-                ("delayvar", "± 2.00 s"),
+                ("delayvar", "± 900 ms"),
                 ("pitchvar", "± 5.0 st"),
-                ("levelvar", "0 to -12.0 dB"),
+                ("levelvar", "0 to -4.0 dB"),
                 ("shape", "Triangle"),
+                ("width", "100 %"),
+                ("mix", "80 %"),
+            ],
+        ),
+        patch(
+            "rain",
+            "Rain",
+            "Sparse droplets of the source at scattered pitches, pattering across the stereo field.",
+            &[
+                ("size", "18 ms"),
+                ("rate", "50 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "1.20 s"),
+                ("delayvar", "± 1.00 s"),
+                ("pitchvar", "± 7.0 st"),
+                ("levelvar", "0 to -3.0 dB"),
+                ("shape", "Smooth"),
+                ("width", "40 %"),
+                ("mix", "75 %"),
+            ],
+        ),
+        patch(
+            "dust",
+            "Dust",
+            "Crackle made of the material itself: tiny clicks that follow its loudness and its colour.",
+            &[
+                ("size", "3 ms"),
+                ("rate", "250 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "700 ms"),
+                ("delayvar", "± 600 ms"),
+                ("levelvar", "0 to -12.0 dB"),
+                ("shape", "Hard"),
                 ("width", "100 %"),
                 ("mix", "50 %"),
             ],
         ),
         patch(
-            "square-gate",
-            "Square gate",
+            "pitch-cloud",
+            "Pitch cloud",
+            "Every grain a random pitch up to an octave either way: a melody becomes an atonal haze.",
             &[
-                ("size", "30 ms"),
-                ("rate", "16 grains/s"),
+                ("pitchvar", "± 12 st"),
+                ("size", "90 ms"),
+                ("rate", "90 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "500 ms"),
+                ("delayvar", "± 400 ms"),
+                ("shape", "Smooth"),
+                ("width", "60 %"),
+                ("mix", "80 %"),
+            ],
+        ),
+        // ---- Drones: the sound held long after it stops.
+        patch(
+            "endless",
+            "Endless",
+            "Holds whatever you play as a slowly turning drone that outlasts the notes by many seconds.",
+            &[
+                ("size", "500 ms"),
+                ("rate", "14 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "2.00 s"),
+                ("delayvar", "± 1.50 s"),
+                ("pitchvar", "± 4 ct"),
+                ("shape", "Smooth"),
+                ("width", "100 %"),
+                ("feedback", "88 %"),
+                ("mix", "85 %"),
+            ],
+        ),
+        patch(
+            "freeze-pad",
+            "Freeze pad",
+            "Made to be frozen: press Freeze and the last seconds become a still, breathing pad you can play over.",
+            &[
+                ("size", "450 ms"),
+                ("sizevar", "± 100 ms"),
+                ("rate", "15 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "800 ms"),
+                ("delayvar", "± 700 ms"),
+                ("pitchvar", "± 6 ct"),
+                ("levelvar", "0 to -4.0 dB"),
+                ("shape", "Smooth"),
+                ("width", "100 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "glacier",
+            "Glacier",
+            "A few very long, slow swells at a time, half of them backwards: the last seconds drift past like ice.",
+            &[
+                ("size", "500 ms"),
+                ("rate", "3.0 grains/s"),
+                ("onsettiming", "Jittered 70 %"),
+                ("readdelay", "2.00 s"),
+                ("delayvar", "± 1.50 s"),
+                ("reversechance", "50 %"),
+                ("shape", "Smooth"),
+                ("width", "60 %"),
+                ("feedback", "30 %"),
+                ("mix", "90 %"),
+            ],
+        ),
+        // ---- On the grid: both syncs on the host's tempo, Regular onsets so the grid is heard.
+        patch(
+            "beat-shuffle",
+            "Beat shuffle",
+            "Re-sequences a drum loop on the sixteenths: each step plays a slice from somewhere in the last two beats.",
+            &[
+                ("size", "155 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 1.10 s"),
+                ("shape", "15 %"),
+                ("width", "30 %"),
+                ("mix", "100 %"),
+            ],
+        )
+        .rate_on("1/16")
+        .delay_on("1/2"),
+        patch(
+            "triplet-shuffle",
+            "Triplet shuffle",
+            "Re-cuts a loop into triplets against its own beat: a lopsided, swung re-sequence of slices from the last two beats.",
+            &[
+                ("size", "205 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 1.10 s"),
+                ("shape", "15 %"),
+                ("width", "30 %"),
+                ("mix", "100 %"),
+            ],
+        )
+        .rate_on("1/8T")
+        .delay_on("1/2"),
+        patch(
+            "rolls",
+            "Rolls",
+            "Thirty-second-note rolls of slices from the last beat: instant drum fills from any loop.",
+            &[
+                ("size", "60 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 250 ms"),
+                ("levelvar", "0 to -6.0 dB"),
+                ("shape", "Hard"),
+                ("width", "50 %"),
+                ("mix", "100 %"),
+            ],
+        )
+        .rate_on("1/32")
+        .delay_on("1/4"),
+        patch(
+            "stutter",
+            "Stutter",
+            "A sixteenth-note slice repeats and decays, the way a sampler stutters a break.",
+            &[
+                ("size", "140 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "15 %"),
+                ("width", "20 %"),
+                ("feedback", "85 %"),
+                ("mix", "75 %"),
+            ],
+        )
+        .rate_on("1/16")
+        .delay_on("1/16"),
+        patch(
+            "gate",
+            "Gate",
+            "A hard sixteenth-note gate with random accents: a trance chop for pads and chords.",
+            &[
+                ("size", "70 ms"),
                 ("onsettiming", "Regular"),
                 ("readdelay", "0 ms"),
                 ("delayvar", "± 0 ms"),
+                ("levelvar", "0 to -6.0 dB"),
                 ("shape", "Hard"),
                 ("width", "0 %"),
                 ("mix", "100 %"),
             ],
-        ),
-        // ---- Buzz: grains shorter than a period, started on a clock fast enough to be a pitch.
+        )
+        .rate_on("1/16"),
         patch(
-            "buzz-box",
-            "Buzz box",
+            "rising-stutter",
+            "Rising stutter",
+            "Sixteenth-note repeats that each climb a fifth: a phrase spirals upward on the beat and fades out of hearing.",
+            &[
+                ("transpose", "7 st"),
+                ("size", "130 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "25 %"),
+                ("width", "60 %"),
+                ("feedback", "70 %"),
+                ("mix", "60 %"),
+            ],
+        )
+        .rate_on("1/16")
+        .delay_on("1/16"),
+        patch(
+            "reverse-echo",
+            "Reverse echo",
+            "Each beat comes back reversed a beat later: the classic backwards echo, in time.",
+            &[
+                ("reversechance", "100 %"),
+                ("size", "500 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "Triangle"),
+                ("width", "40 %"),
+                ("feedback", "40 %"),
+                ("mix", "50 %"),
+            ],
+        )
+        .rate_on("1/4")
+        .delay_on("1/4"),
+        patch(
+            "half-speed",
+            "Half speed",
+            "Each beat answered by the one before it, an octave down at half speed: a slowed-tape echo on the grid.",
+            &[
+                ("transpose", "-12 st"),
+                ("size", "500 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "70 %"),
+                ("width", "30 %"),
+                ("mix", "70 %"),
+            ],
+        )
+        .rate_on("1/4")
+        .delay_on("1/4"),
+        patch(
+            "pitch-steps",
+            "Pitch steps",
+            "Sixteenth notes at random pitches within a fifth: an instant glitchy arpeggio from any sound.",
+            &[
+                ("size", "140 ms"),
+                ("onsettiming", "Regular"),
+                ("pitchvar", "± 7.0 st"),
+                ("delayvar", "± 60 ms"),
+                ("shape", "Triangle"),
+                ("width", "80 %"),
+                ("mix", "85 %"),
+            ],
+        )
+        .rate_on("1/16")
+        .delay_on("1/8"),
+        patch(
+            "backwards-chop",
+            "Backwards chop",
+            "The part chopped into eighth-note slices, each played backwards on the grid: a reversed groove that still lands on the beat.",
+            &[
+                ("reversechance", "100 %"),
+                ("size", "280 ms"),
+                ("onsettiming", "Regular"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "15 %"),
+                ("width", "20 %"),
+                ("mix", "100 %"),
+            ],
+        )
+        .rate_on("1/8")
+        .delay_on("1/8"),
+        // ---- Backwards: Reverse chance is the probability a grain reads backwards.
+        patch(
+            "reverse-swell",
+            "Reverse swell",
+            "Every phrase answered by its own reverse swell: the sound breathes in backwards.",
+            &[
+                ("reversechance", "100 %"),
+                ("size", "450 ms"),
+                ("rate", "8.0 grains/s"),
+                ("onsettiming", "Jittered 40 %"),
+                ("readdelay", "500 ms"),
+                ("delayvar", "± 80 ms"),
+                ("shape", "Smooth"),
+                ("width", "70 %"),
+                ("mix", "60 %"),
+            ],
+        ),
+        patch(
+            "backwards-cloud",
+            "Backwards cloud",
+            "A wash of the last two seconds played backwards, like a reversed reverb tail.",
+            &[
+                ("reversechance", "100 %"),
+                ("size", "250 ms"),
+                ("rate", "60 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "1.20 s"),
+                ("delayvar", "± 1.00 s"),
+                ("shape", "Smooth"),
+                ("width", "100 %"),
+                ("feedback", "35 %"),
+                ("mix", "85 %"),
+            ],
+        ),
+        patch(
+            "either-way",
+            "Either way",
+            "Grains play forwards or backwards at random: speech turns into a strange, half-familiar language.",
+            &[
+                ("reversechance", "50 %"),
+                ("size", "120 ms"),
+                ("rate", "40 grains/s"),
+                ("onsettiming", "Jittered 70 %"),
+                ("readdelay", "250 ms"),
+                ("delayvar", "± 200 ms"),
+                ("shape", "Triangle"),
+                ("width", "90 %"),
+                ("mix", "80 %"),
+            ],
+        ),
+        patch(
+            "reverse-shimmer",
+            "Reverse shimmer",
+            "Backwards swells an octave up that feed on themselves: a glassy pad rising out of reversed notes.",
+            &[
+                ("reversechance", "100 %"),
+                ("transpose", "12 st"),
+                ("size", "300 ms"),
+                ("rate", "25 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "600 ms"),
+                ("delayvar", "± 300 ms"),
+                ("shape", "Smooth"),
+                ("width", "100 %"),
+                ("feedback", "60 %"),
+                ("mix", "65 %"),
+            ],
+        ),
+        // ---- Glitch: hard windows, short grains, the grain clock made audible.
+        patch(
+            "robot",
+            "Robot",
+            "The classic sci-fi robot: a voice chopped fifty times a second into a metallic, ring-modulated buzz, the words still clear.",
+            &[
+                ("size", "10 ms"),
+                ("rate", "50 grains/s"),
+                ("onsettiming", "Regular"),
+                ("readdelay", "0 ms"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "Smooth"),
+                ("width", "0 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "buzz",
+            "Buzz",
+            "The sound shredded into a gritty spray of tiny hard-edged grains, 220 a second, scattered over the last few hundred milliseconds.",
             &[
                 ("size", "2 ms"),
                 ("rate", "220 grains/s"),
                 ("onsettiming", "Regular"),
                 ("readdelay", "200 ms"),
-                ("delayvar", "± 300 ms"),
+                ("delayvar", "± 150 ms"),
                 ("shape", "Hard"),
                 ("width", "30 %"),
-                ("mix", "50 %"),
+                ("mix", "80 %"),
             ],
         ),
         patch(
-            "pulsar",
-            "Pulsar",
-            &[
-                ("size", "8 ms"),
-                ("rate", "110 grains/s"),
-                ("onsettiming", "Regular"),
-                ("readdelay", "50 ms"),
-                ("delayvar", "± 50 ms"),
-                ("shape", "Smooth"),
-                ("width", "40 %"),
-                ("feedback", "50 %"),
-                ("mix", "55 %"),
-            ],
-        ),
-        patch(
-            "ring-buzz",
-            "Ring buzz",
+            "ring-mod",
+            "Ring mod",
+            "Metallic sidebands from grains gated 440 times a second: bells and clangs out of any sound.",
             &[
                 ("size", "2 ms"),
                 ("rate", "440 grains/s"),
@@ -848,92 +723,259 @@ fn catalogue() -> Vec<Patch> {
                 ("delayvar", "± 1 ms"),
                 ("shape", "Triangle"),
                 ("width", "20 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "broken-cd",
+            "Broken CD",
+            "Skips and catches like a scratched disc: short slices jump back and forth in time.",
+            &[
+                ("size", "60 ms"),
+                ("sizevar", "± 40 ms"),
+                ("rate", "14 grains/s"),
+                ("onsettiming", "Jittered 80 %"),
+                ("readdelay", "300 ms"),
+                ("delayvar", "± 280 ms"),
+                ("shape", "5 %"),
+                ("width", "0 %"),
+                ("feedback", "15 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "scratch",
+            "Scratch",
+            "Slices dragged forwards and backwards at bent pitches, like a hand on the record.",
+            &[
+                ("reversechance", "50 %"),
+                ("pitchvar", "± 3.0 st"),
+                ("size", "110 ms"),
+                ("rate", "12 grains/s"),
+                ("onsettiming", "Regular"),
+                ("readdelay", "400 ms"),
+                ("delayvar", "± 300 ms"),
+                ("shape", "30 %"),
+                ("width", "20 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "data-rot",
+            "Data rot",
+            "Everything drawn at random at once — pitch, direction, length, level, place: the sound torn into data.",
+            &[
+                ("size", "40 ms"),
+                ("sizevar", "± 35 ms"),
+                ("rate", "60 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "1.50 s"),
+                ("delayvar", "± 1.40 s"),
+                ("pitchvar", "± 12 st"),
+                ("reversechance", "50 %"),
+                ("levelvar", "0 to -12.0 dB"),
+                ("shape", "Hard"),
+                ("width", "100 %"),
+                ("mix", "90 %"),
+            ],
+        ),
+        patch(
+            "stuck-loop",
+            "Stuck loop",
+            "A forty-millisecond sliver caught in the buffer, repeating into a metallic drone that won't let go.",
+            &[
+                ("size", "40 ms"),
+                ("rate", "25 grains/s"),
+                ("onsettiming", "Regular"),
+                ("readdelay", "40 ms"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "10 %"),
+                ("width", "0 %"),
+                ("feedback", "85 %"),
                 ("mix", "60 %"),
             ],
         ),
         patch(
-            "insect-wings",
-            "Insect wings",
+            "old-sampler",
+            "Old sampler",
+            "The gritty, warbling grain of an old sampler time-stretching a loop: thirty-three frames a second, edges showing.",
             &[
-                ("transpose", "12 st"),
-                ("pitchvar", "± 2.0 st"),
-                ("size", "5 ms"),
-                ("rate", "150 grains/s"),
-                ("onsettiming", "Jittered 50 %"),
-                ("readdelay", "300 ms"),
-                ("delayvar", "± 500 ms"),
-                ("levelvar", "0 to -8.0 dB"),
+                ("size", "30 ms"),
+                ("rate", "33 grains/s"),
+                ("onsettiming", "Regular"),
+                ("readdelay", "10 ms"),
+                ("delayvar", "± 2 ms"),
                 ("shape", "20 %"),
-                ("width", "100 %"),
-                ("mix", "40 %"),
+                ("width", "0 %"),
+                ("mix", "100 %"),
             ],
         ),
-        // ---- Scatter delays: grains long enough to be events, few of them, far back.
         patch(
-            "scatter-delay",
-            "Scatter delay",
+            "random-gate",
+            "Random gate",
+            "The part let through in short random bursts and silence between: a connection that keeps dropping out.",
             &[
-                ("size", "350 ms"),
-                ("rate", "3.0 grains/s"),
-                ("onsettiming", "Handed over 50 %"),
-                ("readdelay", "750 ms"),
-                ("delayvar", "± 600 ms"),
+                ("size", "110 ms"),
+                ("rate", "4.0 grains/s"),
+                ("onsettiming", "Jittered 70 %"),
+                ("readdelay", "0 ms"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "10 %"),
+                ("width", "0 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "helicopter",
+            "Helicopter",
+            "A fast hard flutter, twenty-five cuts a second, like rotor blades chopping through the sound.",
+            &[
+                ("size", "20 ms"),
+                ("rate", "25 grains/s"),
+                ("onsettiming", "Regular"),
+                ("readdelay", "0 ms"),
+                ("delayvar", "± 0 ms"),
+                ("shape", "Hard"),
+                ("width", "0 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        // ---- Spaces and echoes: inserts behind the sound, and fragments far back in the buffer.
+        patch(
+            "grain-delay",
+            "Grain delay",
+            "A dotted-eighth echo for guitar whose repeats are rebuilt from grains: each one a little looser than the last.",
+            &[
+                ("size", "80 ms"),
+                ("rate", "80 grains/s"),
+                ("onsettiming", "Handed over 40 %"),
+                ("delayvar", "± 8 ms"),
+                ("pitchvar", "± 5 ct"),
                 ("shape", "Smooth"),
-                ("width", "100 %"),
-                ("feedback", "40 %"),
+                ("width", "60 %"),
+                ("feedback", "50 %"),
                 ("mix", "35 %"),
             ],
-        ),
+        )
+        .delay_on("1/8."),
         patch(
-            "memory-fragments",
-            "Memory fragments",
+            "dissolving-echoes",
+            "Dissolving echoes",
+            "Echoes that fall apart: each repeat more scattered than the last until only dust is left.",
             &[
-                ("size", "500 ms"),
-                ("sizevar", "± 200 ms"),
-                ("rate", "1.5 grains/s"),
+                ("size", "40 ms"),
+                ("rate", "50 grains/s"),
                 ("onsettiming", "Random"),
-                ("readdelay", "2.50 s"),
-                ("delayvar", "± 1.50 s"),
-                ("pitchvar", "± 15 ct"),
-                ("reversechance", "30 %"),
+                ("readdelay", "500 ms"),
+                ("delayvar", "± 120 ms"),
                 ("levelvar", "0 to -6.0 dB"),
                 ("shape", "Smooth"),
                 ("width", "100 %"),
-                ("feedback", "25 %"),
+                ("feedback", "65 %"),
                 ("mix", "45 %"),
             ],
         ),
         patch(
-            "ghost-echoes",
-            "Ghost echoes",
+            "grain-space",
+            "Grain space",
+            "A reverb grown from grains: a soft, wide space that blooms behind the sound.",
             &[
-                ("size", "220 ms"),
-                ("rate", "4.0 grains/s"),
-                ("onsettiming", "Jittered 60 %"),
-                ("readdelay", "1.20 s"),
-                ("delayvar", "± 200 ms"),
-                ("pitchvar", "± 40 ct"),
-                ("levelvar", "0 to -9.0 dB"),
+                ("size", "150 ms"),
+                ("rate", "120 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "1.00 s"),
+                ("delayvar", "± 900 ms"),
+                ("pitchvar", "± 8 ct"),
                 ("shape", "Smooth"),
-                ("width", "90 %"),
-                ("feedback", "55 %"),
-                ("mix", "35 %"),
+                ("width", "100 %"),
+                ("feedback", "50 %"),
+                ("mix", "40 %"),
             ],
         ),
         patch(
-            "far-away",
-            "Far away",
+            "memory",
+            "Memory",
+            "Fragments of what was played seconds ago surface at random, like half-remembered phrases.",
             &[
                 ("size", "450 ms"),
-                ("sizevar", "± 50 ms"),
-                ("rate", "2.0 grains/s"),
+                ("sizevar", "± 150 ms"),
+                ("rate", "2.5 grains/s"),
                 ("onsettiming", "Random"),
-                ("readdelay", "3.50 s"),
-                ("delayvar", "± 400 ms"),
+                ("readdelay", "3.00 s"),
+                ("delayvar", "± 900 ms"),
+                ("pitchvar", "± 15 ct"),
+                ("reversechance", "25 %"),
+                ("levelvar", "0 to -6.0 dB"),
                 ("shape", "Smooth"),
                 ("width", "100 %"),
-                ("feedback", "20 %"),
-                ("mix", "40 %"),
+                ("mix", "75 %"),
+            ],
+        ),
+        patch(
+            "tape-warble",
+            "Tape warble",
+            "Wow and flutter: the pitch drifts and wobbles like a worn tape machine.",
+            &[
+                ("pitchvar", "± 30 ct"),
+                ("size", "300 ms"),
+                ("rate", "12 grains/s"),
+                ("onsettiming", "Jittered 20 %"),
+                ("readdelay", "60 ms"),
+                ("delayvar", "± 20 ms"),
+                ("shape", "Smooth"),
+                ("width", "10 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "seasick",
+            "Seasick",
+            "Drunken, wide pitch sway: every grain detuned by up to a semitone and thrown across the field.",
+            &[
+                ("pitchvar", "± 80 ct"),
+                ("size", "220 ms"),
+                ("sizevar", "± 60 ms"),
+                ("rate", "30 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "80 ms"),
+                ("delayvar", "± 60 ms"),
+                ("shape", "Smooth"),
+                ("width", "100 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        // ---- Transformations: the whole sound remade.
+        patch(
+            "slow-motion",
+            "Slow motion",
+            "The sound an octave down and smeared, like a tape at half speed that still keeps time.",
+            &[
+                ("transpose", "-12 st"),
+                ("size", "250 ms"),
+                ("rate", "20 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "150 ms"),
+                ("delayvar", "± 100 ms"),
+                ("shape", "Smooth"),
+                ("width", "30 %"),
+                ("mix", "100 %"),
+            ],
+        ),
+        patch(
+            "chipmunks",
+            "Chipmunks",
+            "An octave up with a crowd of copies: a cartoon choir from one voice.",
+            &[
+                ("transpose", "12 st"),
+                ("pitchvar", "± 20 ct"),
+                ("size", "120 ms"),
+                ("rate", "40 grains/s"),
+                ("onsettiming", "Random"),
+                ("readdelay", "40 ms"),
+                ("delayvar", "± 35 ms"),
+                ("shape", "Smooth"),
+                ("width", "70 %"),
+                ("mix", "100 %"),
             ],
         ),
     ]
@@ -952,8 +994,10 @@ fn main() {
     }
 
     // Every slug and every name its own: two files with one name is a browser with a duplicate
-    // row, and two patches with one slug is one file silently overwriting another.
+    // row, and two patches with one slug is one file silently overwriting another. Every patch says
+    // what it is for.
     for (i, patch) in patches.iter().enumerate() {
+        assert!(!patch.purpose.is_empty(), "{} has no purpose", patch.name);
         for other in &patches[i + 1..] {
             assert_ne!(patch.slug, other.slug, "two patches share a file name");
             assert_ne!(patch.name, other.name, "two patches share a display name");
@@ -963,6 +1007,7 @@ fn main() {
     let host = ApplyingHost;
     let setter = ParamSetter::new(&host);
     let mut order = String::new();
+    let mut purposes = String::from("slug\tname\tpurpose\n");
 
     for patch in &patches {
         // A fresh Init each time: a preset states its difference from Init.
@@ -991,7 +1036,15 @@ fn main() {
         std::fs::write(dir.join(format!("{}.json", patch.slug)), preset.to_json())
             .expect("writing the preset");
         order.push_str(&format!("{}.json\n", patch.slug));
+        purposes.push_str(&format!(
+            "{}\t{}\t{}\n",
+            patch.slug, patch.name, patch.purpose
+        ));
     }
     std::fs::write(dir.join("order.txt"), order).expect("writing order.txt");
+    // The purposes go to the renders' data folder, for the listening page's legend.
+    let data = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tools/data");
+    std::fs::create_dir_all(&data).expect("the tools data folder");
+    std::fs::write(data.join("purposes.tsv"), purposes).expect("writing purposes.tsv");
     println!("{} presets written to {}", patches.len(), dir.display());
 }

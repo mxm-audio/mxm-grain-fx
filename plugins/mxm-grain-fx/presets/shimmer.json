@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Shimmer",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.0625,
+      "text": "± 250 ms"
+    },
+    "feedback": {
+      "v": 0.85,
+      "text": "85 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.6,
+      "text": "60 %"
+    },
+    "onsettiming": {
+      "v": 1.0,
+      "text": "Random"
+    },
+    "pitchvar": {
+      "v": 0.16983044,
+      "text": "± 5 ct"
+    },
+    "rate": {
+      "v": 0.31903753,
+      "text": "25 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.075,
+      "text": "300 ms"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 1.0,
+      "text": "Smooth"
+    },
+    "size": {
+      "v": 0.7312241,
+      "text": "220 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.75,
+      "text": "12 st"
+    },
+    "width": {
+      "v": 1.0,
+      "text": "100 %"
+    }
+  },
+  "state": null
+}

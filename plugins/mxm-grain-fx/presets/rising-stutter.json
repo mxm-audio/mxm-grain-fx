@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Rising stutter",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "feedback": {
+      "v": 0.7,
+      "text": "70 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.6,
+      "text": "60 %"
+    },
+    "onsettiming": {
+      "v": 0.0,
+      "text": "Regular"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.6923077,
+      "text": "190 grains/s"
+    },
+    "ratesync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "readdelay": {
+      "v": 0.28571427,
+      "text": "1.14 s"
+    },
+    "readdelaysync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 0.25,
+      "text": "25 %"
+    },
+    "size": {
+      "v": 0.5976191,
+      "text": "130 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.6458333,
+      "text": "7 st"
+    },
+    "width": {
+      "v": 0.6,
+      "text": "60 %"
+    }
+  },
+  "state": null
+}

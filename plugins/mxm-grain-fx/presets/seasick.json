@@ -22,28 +22,28 @@
       "text": "0 dB"
     },
     "mix": {
-      "v": 0.5,
-      "text": "50 %"
+      "v": 1.0,
+      "text": "100 %"
     },
     "onsettiming": {
       "v": 1.0,
       "text": "Random"
     },
     "pitchvar": {
-      "v": 0.32899567,
-      "text": "± 50 ct"
+      "v": 0.37653753,
+      "text": "± 80 ct"
     },
     "rate": {
-      "v": 0.38233444,
-      "text": "40 grains/s"
+      "v": 0.34229824,
+      "text": "30 grains/s"
     },
     "ratesync": {
       "v": 0.0,
       "text": "Off"
     },
     "readdelay": {
-      "v": 0.0125,
-      "text": "50 ms"
+      "v": 0.02,
+      "text": "80 ms"
     },
     "readdelaysync": {
       "v": 0.0,
@@ -58,8 +58,8 @@
       "text": "Smooth"
     },
     "size": {
-      "v": 0.70504135,
-      "text": "200 ms"
+      "v": 0.7312241,
+      "text": "220 ms"
     },
     "sizevar": {
       "v": 0.24096385,
@@ -70,8 +70,8 @@
       "text": "0 st"
     },
     "width": {
-      "v": 0.7,
-      "text": "70 %"
+      "v": 1.0,
+      "text": "100 %"
     }
   },
   "state": null

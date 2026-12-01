@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Fifths ladder",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.015,
+      "text": "± 60 ms"
+    },
+    "feedback": {
+      "v": 0.75,
+      "text": "75 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.55,
+      "text": "55 %"
+    },
+    "onsettiming": {
+      "v": 0.2,
+      "text": "Jittered 40 %"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.34229824,
+      "text": "30 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.1,
+      "text": "400 ms"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 0.5,
+      "text": "Triangle"
+    },
+    "size": {
+      "v": 0.67715937,
+      "text": "180 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.6458333,
+      "text": "7 st"
+    },
+    "width": {
+      "v": 0.8,
+      "text": "80 %"
+    }
+  },
+  "state": null
+}

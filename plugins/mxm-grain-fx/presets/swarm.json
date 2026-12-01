@@ -6,8 +6,8 @@
   "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
   "params": {
     "delayvar": {
-      "v": 0.5,
-      "text": "± 2.00 s"
+      "v": 0.225,
+      "text": "± 900 ms"
     },
     "feedback": {
       "v": 0.0,
@@ -18,12 +18,12 @@
       "text": "Off"
     },
     "levelvar": {
-      "v": 1.0,
-      "text": "0 to -12.0 dB"
+      "v": 0.33333334,
+      "text": "0 to -4.0 dB"
     },
     "mix": {
-      "v": 0.5,
-      "text": "50 %"
+      "v": 0.8,
+      "text": "80 %"
     },
     "onsettiming": {
       "v": 1.0,
@@ -34,8 +34,8 @@
       "text": "± 5.0 st"
     },
     "rate": {
-      "v": 0.9608218,
-      "text": "450 grains/s"
+      "v": 0.7687164,
+      "text": "250 grains/s"
     },
     "ratesync": {
       "v": 0.0,
@@ -58,12 +58,12 @@
       "text": "Triangle"
     },
     "size": {
-      "v": 0.33597854,
-      "text": "30 ms"
+      "v": 0.31184557,
+      "text": "25 ms"
     },
     "sizevar": {
-      "v": 0.08032128,
-      "text": "± 20 ms"
+      "v": 0.06024096,
+      "text": "± 15 ms"
     },
     "transpose": {
       "v": 0.5,

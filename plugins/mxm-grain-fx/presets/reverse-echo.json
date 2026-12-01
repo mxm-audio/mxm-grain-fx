@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Reverse echo",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "feedback": {
+      "v": 0.4,
+      "text": "40 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.5,
+      "text": "50 %"
+    },
+    "onsettiming": {
+      "v": 0.0,
+      "text": "Regular"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.23076905,
+      "text": "11 grains/s"
+    },
+    "ratesync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "readdelay": {
+      "v": 0.7142858,
+      "text": "2.86 s"
+    },
+    "readdelaysync": {
+      "v": 1.0,
+      "text": "On"
+    },
+    "reversechance": {
+      "v": 1.0,
+      "text": "100 %"
+    },
+    "shape": {
+      "v": 0.5,
+      "text": "Triangle"
+    },
+    "size": {
+      "v": 1.0,
+      "text": "500 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 0.4,
+      "text": "40 %"
+    }
+  },
+  "state": null
+}

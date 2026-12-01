@@ -115,8 +115,9 @@ technique or paper it comes from.
 
 Root owns `Cargo.toml`, `Cargo.lock`, `LICENSE`, `NOTICE.md`, `TRADEMARKS.md`, `README.md`,
 `CONTRIBUTING.md`, `.cargo/`, `.github/`, `bundler.toml`, `test-bundles.txt`, `xtask/` and `tools/`:
-`make_page.py`, the factory bank's listening page and sheets, run from the workspace beside this
-repository; its data goes to `tools/data/`, which git ignores.
+`distinct.py`, which ranks the factory presets that sound alike, and `make_page.py`, the bank's
+listening page and sheets, run from the workspace beside this repository. Their data, and the real
+sources the renders read, go to `tools/data/`, which git ignores and nothing here may need.
 Each folder with an `AGENTS.md` owns its contents; the index is below.
 
 **Dependencies follow each repository's `main`, and `Cargo.lock` pins the exact commit.** The kit comes from mxm-kit's

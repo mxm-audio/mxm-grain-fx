@@ -6,8 +6,8 @@
   "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
   "params": {
     "delayvar": {
-      "v": 0.125,
-      "text": "± 500 ms"
+      "v": 0.1,
+      "text": "± 400 ms"
     },
     "feedback": {
       "v": 0.0,
@@ -18,12 +18,12 @@
       "text": "Off"
     },
     "levelvar": {
-      "v": 0.5,
-      "text": "0 to -6.0 dB"
+      "v": 0.0,
+      "text": "0 dB"
     },
     "mix": {
-      "v": 0.5,
-      "text": "50 %"
+      "v": 0.8,
+      "text": "80 %"
     },
     "onsettiming": {
       "v": 1.0,
@@ -34,16 +34,16 @@
       "text": "± 12.0 st"
     },
     "rate": {
-      "v": 0.49836868,
-      "text": "80 grains/s"
+      "v": 0.5212534,
+      "text": "90 grains/s"
     },
     "ratesync": {
       "v": 0.0,
       "text": "Off"
     },
     "readdelay": {
-      "v": 0.075,
-      "text": "300 ms"
+      "v": 0.125,
+      "text": "500 ms"
     },
     "readdelaysync": {
       "v": 0.0,
@@ -70,8 +70,8 @@
       "text": "0 st"
     },
     "width": {
-      "v": 1.0,
-      "text": "100 %"
+      "v": 0.6,
+      "text": "60 %"
     }
   },
   "state": null

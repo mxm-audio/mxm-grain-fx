@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Broken CD",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.07,
+      "text": "± 280 ms"
+    },
+    "feedback": {
+      "v": 0.15,
+      "text": "15 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 1.0,
+      "text": "100 %"
+    },
+    "onsettiming": {
+      "v": 0.4,
+      "text": "Jittered 80 %"
+    },
+    "pitchvar": {
+      "v": 0.0,
+      "text": "± 0 ct"
+    },
+    "rate": {
+      "v": 0.2545439,
+      "text": "14 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.075,
+      "text": "300 ms"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 0.05,
+      "text": "5 %"
+    },
+    "size": {
+      "v": 0.44274682,
+      "text": "60 ms"
+    },
+    "sizevar": {
+      "v": 0.16064256,
+      "text": "± 40 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 0.0,
+      "text": "0 %"
+    }
+  },
+  "state": null
+}

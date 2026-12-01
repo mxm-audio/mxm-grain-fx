@@ -1,16 +1,21 @@
 //! Every factory preset, rendered through the plugin itself, for the owner's ear: each preset loaded
-//! as a host loads it, on three sounds, one in, two out, at 120 BPM, so a synced preset plays on its
-//! division.
+//! as a host loads it, on each sound, one in, two out, at that sound's tempo, so a synced preset
+//! plays on its division.
 //!
 //! ```bash
-//! cargo run -p mxm-grain-fx --release --example grain_fx_preset_renders -- tools/data/presets
+//! cargo run -p mxm-grain-fx --release --example grain_fx_preset_renders -- tools/data/presets [sources.tsv]
+//! python3 tools/distinct.py tools/data/presets
 //! python3 tools/make_page.py tools/data/presets
 //! ```
 //!
+//! **Real material when it is given**: `sources.tsv` lists `id`, `label` and `tempo` per line, each
+//! a mono 48 kHz WAV `<id>.wav` beside it (a sung lead, a drum break, a guitar, a piano: a granular
+//! bank cannot be judged on test tones). They are never part of this repository. Without them the
+//! sounds are synthesised here, so the renders need nothing outside it: a plucked arpeggio, a drum
+//! loop and a held chord. The held chord is rendered with real material too, as the pad.
+//!
 //! Prints each preset's peak on each sound; `tests/the_factory_bank.rs` holds the floor (no clip,
-//! nothing inaudible), this is what the bank is chosen by. The sounds are synthesised here, so the
-//! renders need nothing outside this repository: a plucked arpeggio (pitch and transients), a drum
-//! loop at the tempo (the syncs' grid against the beat), and a held chord (a texture to smear).
+//! nothing inaudible), this is what the bank is chosen by.
 
 use mxm_grain_fx::{MxmGrainFx, preset};
 use nice_plug::prelude::*;
@@ -19,7 +24,7 @@ use std::path::Path;
 const FS: f32 = 48_000.0;
 /// How long each render runs past the end of its sound: the farthest read is four seconds back.
 const TAIL_S: f32 = 5.0;
-/// The tempo the host reports.
+/// The tempo the host reports for the synthesised sounds.
 const TEMPO: f64 = 120.0;
 
 /// A host that applies what it is asked to.
@@ -67,8 +72,9 @@ fn load(json: &str) -> MxmGrainFx {
     plugin
 }
 
-/// One sound through the plugin, in blocks of 256, the left channel carrying the mono input.
-fn render(plugin: &mut MxmGrainFx, dry: &[f32]) -> (Vec<f32>, Vec<f32>) {
+/// One sound through the plugin at `tempo`, in blocks of 256, the left channel carrying the mono
+/// input.
+fn render(plugin: &mut MxmGrainFx, dry: &[f32], tempo: f64) -> (Vec<f32>, Vec<f32>) {
     let n = dry.len() + (TAIL_S * FS) as usize;
     let mut input = dry.to_vec();
     input.resize(n, 0.0);
@@ -78,7 +84,7 @@ fn render(plugin: &mut MxmGrainFx, dry: &[f32]) -> (Vec<f32>, Vec<f32>) {
         let mut r = vec![0.0f32; block.len()];
         {
             let mut channels: Vec<&mut [f32]> = vec![&mut l, &mut r];
-            plugin.process_block_for_test(&mut channels, Some(TEMPO));
+            plugin.process_block_for_test(&mut channels, Some(tempo));
         }
         out_l.extend_from_slice(&l);
         out_r.extend_from_slice(&r);
@@ -194,6 +200,37 @@ fn write_wav(path: &Path, channels: &[&[f32]]) {
     .expect("writing a WAV");
 }
 
+/// The real sounds `sources.tsv` lists, `(id, label, tempo, samples)`, each read from `<id>.wav`
+/// beside it.
+fn sources(list: &Path) -> Vec<(String, String, f64, Vec<f32>)> {
+    let folder = list.parent().expect("the sources folder");
+    let text = std::fs::read_to_string(list).expect("sources.tsv");
+    text.lines()
+        .skip(1)
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| {
+            let mut fields = line.split('\t');
+            let id = fields.next().expect("an id").to_owned();
+            let label = fields.next().expect("a label").to_owned();
+            let tempo: f64 = fields
+                .next()
+                .and_then(|t| t.trim().parse().ok())
+                .expect("a tempo");
+            let decoded = mxm_audio_file_decode::decode_file(
+                folder.join(format!("{id}.wav")),
+                &mxm_audio_file_decode::Limits::new(
+                    60 * FS as usize,
+                    mxm_audio_file_decode::AtLimit::Stop,
+                    mxm_audio_file_decode::Keep::First(1),
+                ),
+            )
+            .unwrap_or_else(|e| panic!("{id}.wav: {e:?}"));
+            assert_eq!(decoded.sample_rate, FS as u32, "{id}.wav is not at 48 kHz");
+            (id, label, tempo, decoded.interleaved)
+        })
+        .collect()
+}
+
 fn slug(name: &str) -> String {
     name.to_lowercase().replace(' ', "-")
 }
@@ -241,35 +278,43 @@ fn main() {
         .nth(1)
         .expect("usage: grain_fx_preset_renders <data dir>");
     let root = Path::new(&root);
-    let sounds: [(&str, &str, Vec<f32>); 3] = [
-        ("arp", "Arpeggio", arpeggio()),
-        ("drums", "Drum loop", drums()),
-        ("chord", "Held chord", chord()),
-    ];
-    for (id, _, dry) in &sounds {
+    let mut sounds: Vec<(String, String, f64, Vec<f32>)> = match std::env::args().nth(2) {
+        Some(list) => sources(Path::new(&list)),
+        None => vec![
+            ("arp".into(), "Arpeggio".into(), TEMPO, arpeggio()),
+            ("drums".into(), "Drum loop".into(), TEMPO, drums()),
+        ],
+    };
+    // The synthesised chord is the pad either way: nothing sustained is among the recordings.
+    let pad_tempo = sounds.first().map_or(TEMPO, |s| s.2);
+    sounds.push(("chord".into(), "Held chord".into(), pad_tempo, chord()));
+    let mut manifest = String::from("id\tlabel\ttempo\n");
+    for (id, label, tempo, dry) in &sounds {
         write_wav(&root.join("dry").join(format!("{id}.wav")), &[dry]);
+        manifest.push_str(&format!("{id}\t{label}\t{tempo}\n"));
     }
+    std::fs::write(root.join("sounds.tsv"), manifest).expect("sounds.tsv");
     let mut table = String::from("id\tname\twhat\n");
     println!(
         "{:<20} {}",
         "preset",
         sounds
             .iter()
-            .map(|(_, l, _)| format!("{l:>14}"))
+            .map(|(_, l, _, _)| format!("{l:>16}"))
             .collect::<String>()
     );
     for (name, json) in preset::FACTORY_FILES.iter() {
         let id = slug(name);
         let mut peaks = String::new();
-        for (sid, _, dry) in &sounds {
+        for (sid, _, tempo, dry) in &sounds {
             let mut plugin = load(json);
-            let (l, r) = render(&mut plugin, dry);
+            let (l, r) = render(&mut plugin, dry, *tempo);
             assert!(
                 l.iter().chain(&r).all(|s| s.is_finite()),
                 "{name} on {sid}: not finite"
             );
             let peak = l.iter().chain(&r).fold(0f32, |m, s| m.max(s.abs()));
-            peaks.push_str(&format!("{:>9.1} dBFS", 20.0 * peak.max(1e-9).log10()));
+            peaks.push_str(&format!("{:>11.1} dBFS", 20.0 * peak.max(1e-9).log10()));
             write_wav(
                 &root.join(&id).join("renders").join(format!("{sid}.wav")),
                 &[&l, &r],
@@ -281,7 +326,7 @@ fn main() {
     std::fs::write(root.join("settings.tsv"), table).expect("settings.tsv");
     std::fs::write(
         root.join("header.json"),
-        r#"{"title": "Grain fx: the factory bank", "eyebrow": "mxm-grain-fx · fifty presets", "lede": "Each factory preset loaded as a host loads it, through the plugin, on three sounds at 120 BPM: clouds and washes, pitch and shimmer, detune, the tempo-synced ones, reversal, glitch, buzz and scatter delays. Mono here (the page sums the two outputs); the stereo files are in each preset's renders folder."}"#,
+        r#"{"title": "Grain fx: the factory bank", "eyebrow": "mxm-grain-fx · fifty presets, each with its purpose", "lede": "Each factory preset loaded as a host loads it, through the plugin, on each sound at its tempo; the legend gives what each preset sets out to do. Mono here (the page sums the two outputs); the stereo files are in each preset's renders folder."}"#,
     )
     .expect("header.json");
 }

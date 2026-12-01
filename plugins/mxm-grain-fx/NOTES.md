@@ -137,35 +137,49 @@ with the onset log full.
 
 ## The factory bank
 
-**Fifty, by the owner's ruling of 2026-12-01** ("It should have 50. Widely varied showing off as many
-parameters as possible"), in eight families in browser order: clouds and washes, pitch and shimmer,
-thickening and detune, in time (both syncs), reversed, glitch and grit, buzz (grains shorter than a
-period on a clock fast enough to be a pitch), and scatter delays. The parameter set is still
-provisional; a rename moves the bank with it through `build_presets.rs`.
+**Fifty sounds, each with a purpose.** The owner asked for fifty on 2026-12-01 ("Widely varied
+showing off as many parameters as possible"), and the same day heard a bank built to touch every
+control: "I dont think the presets are very inspiring. Not quite sure what your goal was with each
+of them. THey were very much samey samey." Measured, it was: Mix sat at 35–65 % in 46 of 50, so the
+dry was most of every render, and one recipe (smooth window, random onsets, full width) ran under
+fifty names. So each patch now starts from one sentence saying what it does to which kind of sound,
+in the table beside its values and in the listening page's legend; most are wet; and the families
+differ in what is heard: doubles and harmonies, cascades through the loop, clouds, drones, patterns
+on the host's grid, reversals, glitches, spaces and echoes, transformations.
 
-**Freeze stays Off.** Freeze holds the record head, and a preset inserted on an empty buffer holds
-nothing: with Freeze on it would read silence until somebody released it. The control still shows
-itself in *Freeze pad*, a long, wide, smooth cloud made to be held once it has heard something.
+**How the bank is judged.** On real material (a sung lead, a drum break, a strummed guitar, a piano
+melody, and the synthesised chord as a pad), each at its tempo, never on test tones alone;
+`tools/distinct.py` ranks the closest pairs and lists the presets far under or over their dry; the
+sheets are read whole. A purpose that can be measured is: the grid patches pulse at their division
+on the sustained chord (a drum loop has its own sixteenths), the cascades' tails climb or fall, the
+reversed patches turn the drums' attacks around, the transpositions land within a semitone or two
+on the vocal. The closest pairs left are the inserts (echoes, the space, *Memory*), close because
+the dry dominates each of them; they differ in what the ear follows.
 
-**What the renders found, and the rule each left.** Rendered on an arpeggio, a drum loop and a held
-chord, and read on `sheets.py`'s level and spectrogram sheets:
+**What the engine allows a preset**, each learned by a patch that failed:
 
-- **A read spread wider than the read delay piles grains at the buffer's ends.** *Endless wash* first
-  read 1.2 s back ± 3 s: the placement guard clamps every draw past either end to the end, so many
-  grains read the same audio and sum coherently under a normalisation that, with Random onsets and a
-  wide spread, assumes they are incoherent. It reached +2.1 dBFS on a −4.7 dBFS chord, +6.8 dB over
-  its dry, and the loop was not the main cause: Feedback from 80 % down to 50 %, and Mix from 60 % to
-  50 % with it, took off under 4 dB of the +10 it reached first. Read 1.5 s back ± 1 s, inside the
-  buffer, it sits under its dry at 60 % feedback. Other patches whose spread
-  passes their delay stayed within about 2.5 dB of the dry, because they read sparsely or decorrelate
-  by pitch; a wide wash should keep its spread inside the buffer.
-- **Overlapping grains at one read position rebuild the input**, the README's plain-delay law, at any
-  length: *Ring buzz* at 4 ms, 440 a second and ± 2 ms was its dry within a few dB. At 2 ms the
-  grains no longer meet, and the clock gates the sound into sidebands.
-- **A synced smear needs its overlap**: half-second grains on a half-note clock sound half the time.
-  *Bar behind* runs them on eighths, two at once.
-- **A loop needs time to build**, so the floor test holds three seconds of note, not one: a second let
-  *Endless wash* through.
+- **Wet clouds come out 6–9 dB under their dry.** The normaliser judges decorrelation by the read
+  spread's share of the four-second buffer and errs toward the coherent law (the DSP crate's
+  NOTES), while a spread of a few hundred milliseconds already reads different material: the denser
+  the cloud, the larger the loss, about 12 dB at an overlap of 48 and 6 at five. The bank keeps
+  overlaps near four to eight and level variation only where the purpose needs it. A cure belongs in
+  the DSP, decorrelation from the spread in time rather than its share of the buffer, and is the
+  owner's to rule.
+- **A grain panned hard carries both channels on one side** (the fold law), 6 dB up for mono
+  material. A full-width patch whose grains read alike cannot keep under the floor, which is why
+  there is no auto-pan; the bank narrows such patches, and transients still peak up to about 4 dB
+  over the dry's peak while the level stays under it.
+- **A regular clock cannot impose a pitch.** The grains read new audio all the time, so the clock
+  repeats different snippets: overlapping grains at one read rebuild the input, the README's
+  plain-delay law, and grains with gaps gate it into sidebands (*Ring mod*, *Robot*). A tuned
+  resonator would need a frozen buffer, which a preset cannot load into.
+- **A read spread past either end of the buffer piles grains up there**, where they read the same
+  audio and sum coherently under a law that assumed they would not: +6.8 dB over the dry on a chord.
+  Every patch keeps its spread no wider than its Read delay and short of the buffer's far end.
+- **A loop needs time to build**, so the floor test holds three seconds of note: one second let a
+  saturating loop through at +2 dBFS.
+- **Freeze stays Off.** Freeze holds the record head, and a preset inserted on an empty buffer holds
+  nothing. *Freeze pad* is made to be frozen by hand once it has heard something.
 
 ## One control-map role until the gate
 

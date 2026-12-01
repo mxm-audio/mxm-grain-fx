@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Grain space",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.225,
+      "text": "± 900 ms"
+    },
+    "feedback": {
+      "v": 0.5,
+      "text": "50 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 0.0,
+      "text": "0 dB"
+    },
+    "mix": {
+      "v": 0.4,
+      "text": "40 %"
+    },
+    "onsettiming": {
+      "v": 1.0,
+      "text": "Random"
+    },
+    "pitchvar": {
+      "v": 0.19437198,
+      "text": "± 8 ct"
+    },
+    "rate": {
+      "v": 0.58159614,
+      "text": "120 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.25,
+      "text": "1.00 s"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "shape": {
+      "v": 1.0,
+      "text": "Smooth"
+    },
+    "size": {
+      "v": 0.6314175,
+      "text": "150 ms"
+    },
+    "sizevar": {
+      "v": 0.0,
+      "text": "± 0 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 1.0,
+      "text": "100 %"
+    }
+  },
+  "state": null
+}

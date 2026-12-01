@@ -35,3 +35,6 @@ image = { version = "=0.25.9", default-features = false, features = ["png"] }
 # The factory bank's renders (`examples/grain_fx_preset_renders.rs`) write through the collection's
 # encoder. Test-only: nothing here reaches the bundle.
 mxm-audio-file.workspace = true
+# And read the real sources it is given through the collection's decoder (MPL-2.0 symphonia, unmodified,
+# as the root AGENTS.md allows). Test-only.
+mxm-audio-file-decode.workspace = true

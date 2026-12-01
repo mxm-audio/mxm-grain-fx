@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "plugin": "dk.mxm.mxm-grain-fx",
+  "name": "Data rot",
+  "category": "fx",
+  "_comment": "`v` is the value and is authoritative. `text` is this plugin's own formatting of it, kept so the file can be read, and is never loaded.",
+  "params": {
+    "delayvar": {
+      "v": 0.35,
+      "text": "± 1.40 s"
+    },
+    "feedback": {
+      "v": 0.0,
+      "text": "0 %"
+    },
+    "freeze": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "levelvar": {
+      "v": 1.0,
+      "text": "0 to -12.0 dB"
+    },
+    "mix": {
+      "v": 0.9,
+      "text": "90 %"
+    },
+    "onsettiming": {
+      "v": 1.0,
+      "text": "Random"
+    },
+    "pitchvar": {
+      "v": 0.8195054,
+      "text": "± 12.0 st"
+    },
+    "rate": {
+      "v": 0.44654214,
+      "text": "60 grains/s"
+    },
+    "ratesync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "readdelay": {
+      "v": 0.375,
+      "text": "1.50 s"
+    },
+    "readdelaysync": {
+      "v": 0.0,
+      "text": "Off"
+    },
+    "reversechance": {
+      "v": 0.5,
+      "text": "50 %"
+    },
+    "shape": {
+      "v": 0.0,
+      "text": "Hard"
+    },
+    "size": {
+      "v": 0.37719613,
+      "text": "40 ms"
+    },
+    "sizevar": {
+      "v": 0.14056225,
+      "text": "± 35 ms"
+    },
+    "transpose": {
+      "v": 0.5,
+      "text": "0 st"
+    },
+    "width": {
+      "v": 1.0,
+      "text": "100 %"
+    }
+  },
+  "state": null
+}

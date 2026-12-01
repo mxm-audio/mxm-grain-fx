@@ -21,9 +21,10 @@ This is an original design from granular technique rather than a copy of a box. 
 - `src/preset.rs` — the `Instrument` impl and `FACTORY_FILES`, the bank as the repository holds it.
 - `presets/` — the fifty factory presets and `order.txt`, **generated**: `examples/build_presets.rs`
   is the bank's source, a table in the panel's words; a hand edit to a file is lost on the next run.
-- `examples/grain_fx_preset_renders.rs` — every preset rendered through the plugin on three sounds it
-  synthesises, for the listening page (`../../tools/make_page.py`); `tests/the_factory_bank.rs` —
-  the floor every preset is held to.
+- `examples/grain_fx_preset_renders.rs` — every preset rendered through the plugin, on the real
+  sources a `sources.tsv` names or on sounds it synthesises, for `../../tools/distinct.py` and the
+  listening page (`../../tools/make_page.py`); `tests/the_factory_bank.rs` — the floor every preset
+  is held to.
 - `src/editor.rs`, `src/editor/` — app bar, paging, bindings, the three cards and the two
   displays in `editor/visuals.rs`.
 - `src/telemetry.rs` — lock-free peak, sounding-grain count and the onset ring the timeline draws.
@@ -110,15 +111,18 @@ automation crossing zero repeatedly under a live feedback tail cannot expose hel
 
 ## The factory bank
 
-- **Fifty, as widely varied as the panel allows** (the owner, 2026-12-01: "It should have 50.
-  Widely varied showing off as many parameters as possible"): every control but Freeze leaves Init
-  in some preset, each tempo sync in several, each onset family in at least one
-  (`every_control_but_freeze_moves_somewhere_in_the_bank`). Init comes first, from the defaults.
-- **`examples/build_presets.rs` is the bank**: each value through its parameter's own parser, every
-  patch naming Delay variation, so Init's wide spread never leaks into a tight patch. Change a patch
-  there, regenerate, render, look and listen ([NOTES.md § The factory bank](NOTES.md#the-factory-bank)).
-- **Freeze is Off in every preset**: on an empty buffer a frozen preset reads silence until released.
-  *Freeze pad* is made to be frozen by hand.
+- **Fifty sounds, each with a purpose** (the owner, 2026-12-01: "Not quite sure what your goal was
+  with each of them. THey were very much samey samey"): `examples/build_presets.rs` is the bank, each
+  patch one sentence of what it does to which sound, then its values in the panel's words through
+  each parameter's own parser. Most are wet; the dry stays in the inserts. The bank's spread, not a
+  patch's checklist, shows the panel off: every control but Freeze moves somewhere, each sync in
+  several, each onset family in one (`every_control_but_freeze_moves_somewhere_in_the_bank`).
+- **Judged on real material and against each other**: the renders take a `sources.tsv` of WAVs
+  that never enter this repository; `tools/distinct.py` ranks the closest pairs and lists the
+  presets more than 6 dB under or 2 dB over their dry; the page's legend gives each purpose.
+- **Within what the engine allows** ([NOTES.md § The factory bank](NOTES.md#the-factory-bank)):
+  overlaps near four to eight (denser clouds lose level), width down where grains read alike (the
+  fold law), every read spread inside the buffer, no pitch claimed for a grain clock, Freeze Off.
 - **A synced preset stores the knob where it picks its division** (`Patch::rate_on`, `delay_on`);
   with no host tempo it plays that position's free value, the collection's sync law.
 - **The floor** (`tests/the_factory_bank.rs`): on three seconds of a −2 dBFS note at 120 BPM no
@@ -164,7 +168,8 @@ MXM_PICTURES=after cargo test -p mxm-grain-fx --lib tree_pictures -- --ignored
 cargo xtask bundle mxm-grain-fx --release
 clap-validator validate "target/bundled/mxm-grain-fx.clap"
 cargo run -p mxm-grain-fx --release --example build_presets   # the table -> presets/
-cargo run -p mxm-grain-fx --release --example grain_fx_preset_renders -- tools/data/presets
+cargo run -p mxm-grain-fx --release --example grain_fx_preset_renders -- tools/data/presets [tools/data/sources/sources.tsv]
+python3 tools/distinct.py tools/data/presets                    # the closest pairs, the quiet and the loud
 python3 tools/make_page.py tools/data/presets                   # the listening page and sheets
 cargo xtask fetch                                       # mxm-mono-01, the source the chain plays
 cargo test -p mxm-grain-fx-host-tests --test effect_chain

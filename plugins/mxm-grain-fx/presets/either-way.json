@@ -18,12 +18,12 @@
       "text": "Off"
     },
     "levelvar": {
-      "v": 0.25,
-      "text": "0 to -3.0 dB"
+      "v": 0.0,
+      "text": "0 dB"
     },
     "mix": {
-      "v": 0.5,
-      "text": "50 %"
+      "v": 0.8,
+      "text": "80 %"
     },
     "onsettiming": {
       "v": 0.35,
@@ -34,16 +34,16 @@
       "text": "± 0 ct"
     },
     "rate": {
-      "v": 0.34229824,
-      "text": "30 grains/s"
+      "v": 0.38233444,
+      "text": "40 grains/s"
     },
     "ratesync": {
       "v": 0.0,
       "text": "Off"
     },
     "readdelay": {
-      "v": 0.075,
-      "text": "300 ms"
+      "v": 0.0625,
+      "text": "250 ms"
     },
     "readdelaysync": {
       "v": 0.0,
@@ -54,12 +54,12 @@
       "text": "50 %"
     },
     "shape": {
-      "v": 0.7,
-      "text": "70 %"
+      "v": 0.5,
+      "text": "Triangle"
     },
     "size": {
-      "v": 0.6314175,
-      "text": "150 ms"
+      "v": 0.579479,
+      "text": "120 ms"
     },
     "sizevar": {
       "v": 0.0,
