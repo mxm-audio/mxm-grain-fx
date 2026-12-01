@@ -162,9 +162,10 @@ the dry dominates each of them; they differ in what the ear follows.
   spread's share of the four-second buffer and errs toward the coherent law (the DSP crate's
   NOTES), while a spread of a few hundred milliseconds already reads different material: the denser
   the cloud, the larger the loss, about 12 dB at an overlap of 48 and 6 at five. The bank keeps
-  overlaps near four to eight and level variation only where the purpose needs it. A cure belongs in
-  the DSP, decorrelation from the spread in time rather than its share of the buffer, and is the
-  owner's to rule.
+  overlaps near four to eight and level variation only where the purpose needs it. **The owner keeps
+  the law** (2026-12-01: "its fine as it is"). Judging decorrelation by the spread in time brought
+  the clouds to within 3 dB of the dry, but noise-like sums peak about 4 dB over a held tone of the
+  same loudness. Eight presets then clipped on a −2 dBFS note, and the feedback loops built harder.
 - **A grain panned hard carries both channels on one side** (the fold law), 6 dB up for mono
   material. A full-width patch whose grains read alike cannot keep under the floor, which is why
   there is no auto-pan; the bank narrows such patches, and transients still peak up to about 4 dB

@@ -146,7 +146,8 @@ onsets are scattered; the incoherent law then over-compensates by √N, measured
 density 32 where it should have sat at −9**. What decorrelates grains is reading different material,
 so the incoherent share is the hand-over **times** the open-ness of the position and rate depths.
 Erring toward the coherent law is the safe direction: it never under-compensates, so the failure is
-a texture too quiet rather than one that grows.
+a texture too quiet rather than one that grows. The owner keeps it so (2026-12-01), the cost
+measured in the plugin's NOTES (*The factory bank*).
 
 The count is the **target** from the density control, never the pool's live occupancy — a measured
 count would depend on pool state and would not survive block partitioning or a reset.
