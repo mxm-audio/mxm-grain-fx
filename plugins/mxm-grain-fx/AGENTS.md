@@ -111,6 +111,8 @@ automation crossing zero repeatedly under a live feedback tail cannot expose hel
 
 ## The factory bank
 
+- **The bank is approved** (the owner, 2026-12-01: "These are good. Approved"): a change to a patch
+  goes back to the owner's ear.
 - **Fifty sounds, each with a purpose** (the owner, 2026-12-01: "Not quite sure what your goal was
   with each of them. THey were very much samey samey"): `examples/build_presets.rs` is the bank, each
   patch one sentence of what it does to which sound, then its values in the panel's words through
