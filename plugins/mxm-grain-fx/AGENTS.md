@@ -99,8 +99,9 @@ automation crossing zero repeatedly under a live feedback tail cannot expose hel
   and **the grain envelope** on Grain, which reads the DSP's own `window::window`.
 - **The marks are real onsets**, carried from the DSP's onset log by a lock-free ring, never a
   pattern computed from the controls.
-- Displays are not controls: **neither calls `navigation::at`**. The timeline's axis assumes 48 kHz,
-  because the editor is never told the host's rate; that costs the caption, not the marks.
+- Displays are not controls: **neither calls `navigation::at`**. The timeline's axis is in the
+  host's seconds: each activation publishes its rate through `Telemetry::sample_rate`
+  (`the_timeline_reads_the_activations_rate`).
 - **Still deferred:** a live cloud/scatter display; the listening gate must establish a need first
   ([NOTES.md § The two displays](NOTES.md#the-two-displays-and-why-they-draw-real-data)).
 - **Every card is a `mxm_ui::tree`**: `sections::card` describes each body once, **floors are

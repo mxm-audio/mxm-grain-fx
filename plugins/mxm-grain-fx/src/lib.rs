@@ -71,6 +71,7 @@ impl MxmGrainFx {
         // engine with the division the previous state was synced to.
         self.synced = [None; 2];
         self.sample_rate = mxm_grain_fx_dsp::sanitise_rate(sample_rate);
+        self.telemetry.publish_sample_rate(self.sample_rate);
         self.input_channels = input_channels.clamp(1, 2);
         self.engine = GrainEngine::new(self.sample_rate);
         // Every allocation happens here, never in `process`.
@@ -402,6 +403,23 @@ mod tests {
                 rate,
                 "the engine's rate at {rate} Hz"
             );
+        }
+    }
+
+    /// The Playback timeline is drawn in the host's seconds: each activation tells the editor its
+    /// rate. Against an assumed 48 kHz, its window held half the seconds its caption claimed at
+    /// 96 kHz.
+    #[test]
+    fn the_timeline_reads_the_activations_rate() {
+        let mut plugin = MxmGrainFx::default();
+        assert_eq!(
+            plugin.telemetry.sample_rate(),
+            48_000.0,
+            "before activation"
+        );
+        for rate in [44_100.0, 96_000.0, 192_000.0, 48_000.0] {
+            plugin.prepare(rate, 2, 512);
+            assert_eq!(plugin.telemetry.sample_rate(), rate);
         }
     }
 

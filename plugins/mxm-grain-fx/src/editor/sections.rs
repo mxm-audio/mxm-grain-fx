@@ -30,15 +30,6 @@ const KNOB: Size = Size::Standard;
 /// four of these names carry — out of its box.
 const KNOB_COLUMN: f32 = mxm_ui::control::KNOB_COLUMN_MIN;
 
-/// The sample rate the timeline's axis assumes.
-///
-/// The editor is never told the host's rate - `activate` knows it and the panel does not - so the
-/// axis is drawn against the common one. What this costs is the *label*: at 96 kHz the window holds
-/// half the seconds the caption claims. The marks themselves stay correct relative to one another,
-/// which is what the picture is for, and carrying the real rate across would mean another telemetry
-/// field for a caption. Revisit if the gate says the caption matters.
-const SAMPLE_RATE_HINT: f32 = 48_000.0;
-
 pub fn all_parameters(params: &MxmGrainFxParams) -> Vec<Bound<'_>> {
     vec![
         Bound::new(
@@ -363,7 +354,13 @@ pub fn paint(ui: &mut Ui, tokens: &Tokens, leaf: &Leaf, rect: Rect, live: &mut L
         }
         Leaf::Envelope => visuals::envelope(ui, tokens, params),
         Leaf::Timeline => {
-            visuals::timeline(ui, tokens, params, live.telemetry, SAMPLE_RATE_HINT);
+            visuals::timeline(
+                ui,
+                tokens,
+                params,
+                live.telemetry,
+                live.telemetry.sample_rate(),
+            );
         }
     }
 }

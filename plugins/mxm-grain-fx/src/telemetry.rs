@@ -32,6 +32,9 @@ pub struct Telemetry {
     onsets_written: AtomicU64,
     /// The host tempo in force, so a synced grain rate or read delay reads its division.
     pub tempo: mxm_tempo::TempoCell,
+    /// The activation's sample rate, as `f32` bits, so the timeline's axis is in the host's
+    /// seconds. 48 kHz until the first activation, the plugin's own default.
+    sample_rate: AtomicU32,
 }
 
 impl Default for Telemetry {
@@ -49,7 +52,18 @@ impl Telemetry {
             onsets: std::array::from_fn(|_| AtomicU64::new(0)),
             onsets_written: AtomicU64::new(0),
             tempo: mxm_tempo::TempoCell::new(),
+            sample_rate: AtomicU32::new(48_000.0_f32.to_bits()),
         }
+    }
+
+    /// Published by each activation, before any block.
+    pub fn publish_sample_rate(&self, rate: f32) {
+        self.sample_rate.store(rate.to_bits(), Ordering::Relaxed);
+    }
+
+    /// The rate the engine runs at, as the last activation published it.
+    pub fn sample_rate(&self) -> f32 {
+        f32::from_bits(self.sample_rate.load(Ordering::Relaxed))
     }
 
     pub fn shared() -> Arc<Self> {
