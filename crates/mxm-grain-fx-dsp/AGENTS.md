@@ -14,7 +14,6 @@ build-from depth: `research:effects/mutable-clouds.md`. **This is an original de
 references, not a copy of either**, and every constant here is chosen or measured for this
 implementation. It was written clean-room with no source open, so it carries no third-party notice
 ([NOTES.md § Licensing](NOTES.md#licensing-and-why-this-crate-carries-no-third-party-notice)).
-Product plan: `plans/plan-mxm-grain-fx.md` in the private archive.
 
 # Ownership
 

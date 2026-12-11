@@ -8,8 +8,7 @@ Parent: [`../AGENTS.md`](../AGENTS.md) · The measurements, history and reasonin
 The `mxm-grain-fx` CLAP effect: plugin shell, parameters and identity, control map, telemetry and
 three-card MXM editor around `crates/mxm-grain-fx-dsp`.
 
-Product plan: `plans/plan-mxm-grain-fx.md` in the private archive. UI brief:
-[`../../docs/briefs/mxm-grain-fx.md`](../../docs/briefs/mxm-grain-fx.md).
+UI brief: [`../../docs/briefs/mxm-grain-fx.md`](../../docs/briefs/mxm-grain-fx.md).
 
 This is an original design from granular technique rather than a copy of a box. Evidence is in
 `research:effects/granular-processing.md` and `research:effects/mutable-clouds.md`.

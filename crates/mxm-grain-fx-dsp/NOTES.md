@@ -8,10 +8,9 @@ AGENTS.md is the contract; this file is the reference it links to.
 Under the owner's ruling of 2026-09-09 (root `AGENTS.md`, *Research boundary*, *Published source
 is a different question*), facts from a maker's permissively licensed source cross freely and only
 **code** carries that licence's notice. This crate was written clean-room from the research prose
-with no source open, so it carries none and was MIT like its siblings at the time. Product plan:
-`plans/plan-mxm-grain-fx.md` in the private archive.
+with no source open, so it carries none and was MIT like its siblings at the time.
 
-Since the 2026-10 split, the root `AGENTS.md` named here is the monorepo's, in the private archive;
+Since the 2026-10 split, the root `AGENTS.md` named here is the monorepo's;
 its *Research boundary* (with *Published source is a different question*) is kept word for word in
 mxm-kit's [`docs/collection-rules.md`](https://github.com/mxm-audio/mxm-kit/blob/main/docs/collection-rules.md#research-boundary),
 and this repository's root `AGENTS.md`, *Research citations*, is its short form. The crate takes the

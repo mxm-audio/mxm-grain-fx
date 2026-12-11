@@ -275,8 +275,8 @@ impl Randomisation {
 
 /// Everything the engine is asked to do.
 ///
-/// Nothing here is a parameter id or a range for the plugin shell — that is G4's, and
-/// `plans/AGENTS.md` (in the private archive) keeps it out of the plan and out of this crate.
+/// Nothing here is a parameter id or a range for the plugin shell — that is G4's, kept out of the
+/// plan and out of this crate.
 /// These are the quantities the DSP needs, in their own units.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Controls {
