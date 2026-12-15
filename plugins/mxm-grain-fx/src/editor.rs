@@ -12,7 +12,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use egui::Ui;
-use mxm_ui::space::SPACE_5;
+use mxm_ui::space::GUTTER;
 use mxm_ui::theme::Tokens;
 use nice_plug::context::gui::GuiContext;
 use nice_plug::prelude::*;
@@ -25,7 +25,7 @@ use crate::telemetry::Telemetry;
 // The opening size is the quarter-4K budget hugged to the cards (`plans/plan-editor-standard.md`
 // F1), which `tests::the_opening_size_is_the_budget_hugged` holds; the minimum is one card wide at
 // the widest floor plus its gutters, which `the_minimum_holds_the_widest_card` pins.
-const REFERENCE: (u32, u32) = (818, 543);
+const REFERENCE: (u32, u32) = (728, 469);
 const MINIMUM: (u32, u32) = (380, 360);
 
 pub type MxmGrainFxEditor = mxm_editor::Editor<MxmGrainFxApp>;
@@ -117,7 +117,7 @@ pub fn panel(
         .frame(
             egui::Frame::new()
                 .fill(tokens.canvas)
-                .inner_margin(egui::Margin::same(SPACE_5 as i8)),
+                .inner_margin(egui::Margin::same(GUTTER as i8)),
         )
         .show(ui, |ui| {
             sections::cards(ui, &tokens, params, telemetry, setter, text_entry);
@@ -319,7 +319,7 @@ mod tests {
             .iter()
             .map(|item| item.card)
             .collect();
-        assert!(MINIMUM.0 as f32 >= mxm_ui::flow::minimum_width(&cards) + 2.0 * SPACE_5);
+        assert!(MINIMUM.0 as f32 >= mxm_ui::flow::minimum_width(&cards) + 2.0 * GUTTER);
     }
 
     /// Every card, in every state that changes what it paints, passes the layout tree's checks

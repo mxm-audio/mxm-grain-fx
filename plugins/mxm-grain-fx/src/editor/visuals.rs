@@ -60,7 +60,13 @@ pub fn timeline(
         Sense::hover(),
     );
     let painter = ui.painter_at(rect);
-    painter.rect_filled(rect, visual::CANVAS_RADIUS, tokens.surface_1);
+    painter.rect_filled(rect, visual::CANVAS_RADIUS, tokens.surface_2);
+    painter.rect_stroke(
+        rect,
+        visual::CANVAS_RADIUS,
+        egui::Stroke::new(visual::AXIS_STROKE, tokens.border),
+        egui::StrokeKind::Inside,
+    );
 
     let inner = rect.shrink(visual::INNER_GUTTER);
     let age_to_y = |age: f32| inner.top() + age.clamp(0.0, 1.0) * inner.height();
@@ -121,7 +127,7 @@ pub fn timeline(
         painter.rect_filled(mark, 0.5, tokens.accent);
     }
 
-    // Both ends of the axis, so the picture carries its own scale.
+    // Both ends of the time axis, so the picture carries its own scale.
     let caption = |text: &str, anchor: Align2, at: egui::Pos2| {
         painter.text(
             at,
@@ -140,11 +146,6 @@ pub fn timeline(
         "now",
         Align2::RIGHT_BOTTOM,
         pos2(rect.right() - CAPTION_INSET, rect.bottom() - CAPTION_INSET),
-    );
-    caption(
-        "oldest",
-        Align2::LEFT_TOP,
-        pos2(rect.left() + CAPTION_INSET, rect.top() + CAPTION_INSET),
     );
 }
 
